@@ -1,0 +1,17 @@
+[33mcommit f1fb0d645a5efe7ee1a0835c92e735525bfcae36[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/develop[m[33m, [m[1;31mToDoApp/main[m[33m)[m
+Author: Umemura0212 <intecs.2512ap.10@gmail.com>
+Date:   Tue Apr 28 10:15:08 2026 +0900
+
+    tailwindのバージョンが古いことに起因するエラーを修正
+
+[33mcommit cdfde466c24342ee2304ea1eaf4c8351aeeed837[m
+Author: Umemura0212 <intecs.2512ap.10@gmail.com>
+Date:   Tue Apr 28 10:01:01 2026 +0900
+
+    tailwindの設定
+
+[33mcommit f232804d97d10340a0a0493a57c3064bb7ac4f8d[m
+Author: Umemura0212 <intecs.2512ap.10@gmail.com>
+Date:   Mon Apr 27 14:38:11 2026 +0900
+
+    初期ディレクトリ構成
