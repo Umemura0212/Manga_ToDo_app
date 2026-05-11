@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('plots', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('project_id')->constrained('projects')->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreignId('project_id')->constrained('projects', 'id')->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('title', 30);
             $table->unsignedTinyInteger('status');
             $table->text('details')->nullable();

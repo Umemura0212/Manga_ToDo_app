@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('characters', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('project_id')->constrained('projects')->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreignId('project_id')->constrained('projects', 'id')->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('name', 30);
             $table->string('gender', 30)->nullable();
             $table->text('personality')->nullable();
