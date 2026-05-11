@@ -15,8 +15,16 @@ class ProjectTableSeeder extends Seeder
     public function run(): void
     {
         DB::table('projects')->insert([
-            ['name' => Str::random(10),],
-            ['name' => '夏コミ原稿',],
+            [
+                'name' => Str::random(10),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
+            ],
+            [
+                'name' => '夏コミ原稿',
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
+            ],
         ]);
     }
 }

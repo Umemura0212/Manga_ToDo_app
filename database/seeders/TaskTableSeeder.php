@@ -18,10 +18,14 @@ class TaskTableSeeder extends Seeder
             [
                 'title' => Str::random(10),
                 'project_id' => 2,
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ],
             [
                 'title' => 'ネーム序盤',
                 'project_id' => 2,
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
             ],
         ]);
     }
