@@ -6,6 +6,10 @@
     </div>
     <div>
         <h2>プロジェクト一覧</h2>
+        @foreach ($projects as $pro)
+            <a href="">{{ $pro->name }}</a>
+        @endforeach
+
         <form action="">
             <input type="text" name="add_project" placeholder="新規プロジェクト名">
             <input type="submit" value="追加">
@@ -14,4 +18,5 @@
     <div>
         <h2>期限の近いタスク</h2>
     </div>
+    <a href=""></a>
 </x-layout>
