@@ -7,9 +7,8 @@ use Illuminate\Http\Request;
 
 class ProjectController extends Controller
 {
-    public function index()
+    public function show(Request $request, Project $project)
     {
-        $projects = Project::all();
-        return view('menu', $projects);
+        return view('project', ['project' => $project,]);
     }
 }
