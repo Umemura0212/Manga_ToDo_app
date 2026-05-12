@@ -7,7 +7,7 @@
     <div>
         <h2>プロジェクト一覧</h2>
         @foreach ($projects as $pro)
-            <a href="">{{ $pro->name }}</a>
+            <a href="{{ route('projects.show', $pro) }}">{{ $pro->name }}</a>
         @endforeach
 
         <form action="">
