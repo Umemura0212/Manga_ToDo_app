@@ -1,0 +1,17 @@
+{{-- メインメニュー --}}
+<x-layout title="メインメニュー">
+    <h1>menu</h1>
+    <div>
+        <h2>カレンダー</h2>
+    </div>
+    <div>
+        <h2>プロジェクト一覧</h2>
+        <form action="">
+            <input type="text" name="add_project" placeholder="新規プロジェクト名">
+            <input type="submit" value="追加">
+        </form>
+    </div>
+    <div>
+        <h2>期限の近いタスク</h2>
+    </div>
+</x-layout>
