@@ -11,4 +11,10 @@ class ProjectController extends Controller
     {
         return view('project', ['project' => $project,]);
     }
+
+    public function update(Request $request, Project $project)
+    {
+        $project->update($request->all());
+        return redirect()->route('projects.show', $project);
+    }
 }
