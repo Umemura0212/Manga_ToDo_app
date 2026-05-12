@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\CharacterController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PlotController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,7 +13,12 @@ use Illuminate\Support\Facades\Route;
 // Getでlocalhost/にアクセスする、Menuコントローラーにルーティング（名前はmenu.index
 Route::get('/', [MenuController::class, 'index'])->name('menu.index');
 
-// プロジェクト詳細
+// プロジェクト詳細へ
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
 // プロジェクト更新
 Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
+
+// プロット管理へ
+Route::get('/projects/{project}/plots', [PlotController::class, 'index'])->name('plots.index');
+// キャラ管理へ
+Route::get('/projects/{project}/characters', [CharacterController::class, 'index'])->name('characters.index');

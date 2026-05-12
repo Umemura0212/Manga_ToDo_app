@@ -30,5 +30,7 @@
             <input type="submit" value="更新">
         </form>
     </div>
+    <a href="{{ route('plots.index', $project) }}">プロット管理</a>
+    <a href="{{ route('characters.index', $project) }}">キャラ管理</a>
     <a href="{{ route('menu.index') }}">戻る</a>
 </x-layout>
