@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    // プロジェクト詳細
+    // タスク詳細
     public function show(Request $request, Project $project, Task $task)
     {
         $status = [
@@ -22,5 +22,11 @@ class TaskController extends Controller
             'task' => $task,
             'status' => $status,
         ]);
+    }
+    // タスク更新
+    public function update(Request $request, Project $project, Task $task)
+    {
+        $task->update($request->all());
+        return redirect()->route('tasks.show', ['project' => $project, 'task' => $task,]);
     }
 }
