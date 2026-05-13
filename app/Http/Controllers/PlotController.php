@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Plot;
 use App\Models\Project;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 
 class PlotController extends Controller
 {
@@ -42,7 +42,7 @@ class PlotController extends Controller
     }
 
     // プロット画面の一括更新
-    public function update(Request $request, Project $project, Collection $plots)
+    public function update(Request $request, Project $project, EloquentCollection $plots)
     {
         //プロジェクトテーブルの更新
         $project->update(['story' => $request->string('story'), 'page' => $request->integer('page'),]);
