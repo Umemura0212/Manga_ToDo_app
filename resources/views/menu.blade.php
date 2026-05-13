@@ -10,8 +10,8 @@
             <a href="{{ route('projects.show', $pro) }}">{{ $pro->name }}</a>
         @endforeach
 
-        <form action="">
-            <input type="text" name="add_project" placeholder="新規プロジェクト名">
+        <form action="{{ route('projects.store') }}" method="POST">
+            <input type="text" name="name" placeholder="新規プロジェクト名">
             <input type="submit" value="追加">
         </form>
     </div>

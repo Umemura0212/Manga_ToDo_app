@@ -11,8 +11,10 @@ use Illuminate\Support\Facades\Route;
 // });
 
 // Getでlocalhost/にアクセスする、Menuコントローラーにルーティング（名前はmenu.index
+//メインメニューへ
 Route::get('/', [MenuController::class, 'index'])->name('menu.index');
-
+// プロジェクト追加
+Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
 // プロジェクト詳細へ
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
 // プロジェクト更新
@@ -20,5 +22,6 @@ Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('p
 
 // プロット管理へ
 Route::get('/projects/{project}/plots', [PlotController::class, 'index'])->name('plots.index');
+
 // キャラ管理へ
 Route::get('/projects/{project}/characters', [CharacterController::class, 'index'])->name('characters.index');
