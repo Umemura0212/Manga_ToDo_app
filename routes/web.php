@@ -33,3 +33,5 @@ Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show'])-
 Route::put('/projects/{project}/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
 // タスク追加へ
 Route::get('/projects/{project}/task/create', [TaskController::class, 'create'])->name('tasks.create');
+// タスクの追加処理
+Route::post('/projects/{project}', [TaskController::class, 'store'])->name('tasks.store');

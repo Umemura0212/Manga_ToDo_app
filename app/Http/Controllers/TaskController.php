@@ -37,6 +37,12 @@ class TaskController extends Controller
     // タスク追加処理
     public function store(Request $request, Project $project)
     {
+        Task::create([
+            'project_id' => $project->id,
+            'title' => $request->string('title'),
+            'task_limit' => $request->date('task_limit'),
+            'content' => $request->string('content'),
+        ]);
         return redirect()->route('projects.show', $project);
     }
 }
