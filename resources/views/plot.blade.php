@@ -7,11 +7,19 @@
         <h3>総ページ</h3>
         <input type="number" name="page" min="1" step="1" value="{{ $project->page }}">
         {{-- プロットテーブル --}}
-        <h3>プロット（起）</h3>
-        <h3>プロット（承）</h3>
-        <h3>プロット（転）</h3>
-        <h3>プロット（結）</h3>
-        <h3>没プロット</h3>
+        @foreach ($status as $key => $val)
+            <h3>プロット（{{ $val }}）</h3>
+            @foreach (${'plots' . $key} as $plot)
+                <select name="status">
+                    @foreach ($status as $num => $str)
+                        <option value="{{ $num }}" @if ($num == $plot->status) selected @endif>
+                            {{ $str }}</option>
+                    @endforeach
+                </select>
+                <input type="text" name="title" value="{{ $plot->title }}">
+                <textarea name="datails" cols="30" rows="2">{{ $plot->details }}</textarea>
+            @endforeach
+        @endforeach
         <input type="submit" value="保存">
     </form>
     {{-- プロット追加 --}}
@@ -24,7 +32,7 @@
             @endforeach
         </select>
         <input type="text" name="title" placeholder="プロットの概要を入力">
-        <textarea name="datails" cols="30" rows="10" placeholder="プロットの詳細（任意）"></textarea>
+        <textarea name="datails" cols="30" rows="2" placeholder="プロットの詳細（任意）"></textarea>
         <input type="submit" value="プロット追加">
     </form>
     <a href="{{ route('projects.show', $project) }}">戻る</a>
