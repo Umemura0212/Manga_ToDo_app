@@ -36,5 +36,6 @@
     @foreach ($tasks as $task)
         <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">{{ $task->title }}</a>
     @endforeach
+    <a href="{{ route('tasks.create', $project) }}">タスク追加</a>
     <a href="{{ route('menu.index') }}">戻る</a>
 </x-layout>

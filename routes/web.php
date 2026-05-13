@@ -31,3 +31,5 @@ Route::get('/projects/{project}/characters', [CharacterController::class, 'index
 Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
 // タスクの更新
 Route::put('/projects/{project}/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
+// タスク追加へ
+Route::get('/projects/{project}/task/create', [TaskController::class, 'create'])->name('tasks.create');

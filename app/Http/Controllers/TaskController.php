@@ -29,4 +29,14 @@ class TaskController extends Controller
         $task->update($request->all());
         return redirect()->route('tasks.show', ['project' => $project, 'task' => $task,]);
     }
+    // タスク追加ページへ
+    public function create(Request $request, Project $project)
+    {
+        return view('task_create', ['project' => $project,]);
+    }
+    // タスク追加処理
+    public function store(Request $request, Project $project)
+    {
+        return redirect()->route('projects.show', $project);
+    }
 }
