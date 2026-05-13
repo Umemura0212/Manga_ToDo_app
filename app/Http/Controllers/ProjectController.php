@@ -4,13 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Http\Request;
+use App\Models\Task;
+
 
 class ProjectController extends Controller
 {
     // プロジェクト詳細
     public function show(Request $request, Project $project)
     {
-        return view('project', ['project' => $project,]);
+        $tasks = Task::query()
+            ->where('project_id', '=', $project->id)
+            ->get();
+        return view('project', ['project' => $project, 'tasks' => $tasks]);
     }
     // プロジェクト更新
     public function update(Request $request, Project $project)

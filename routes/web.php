@@ -4,6 +4,7 @@ use App\Http\Controllers\CharacterController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PlotController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', function () {
@@ -25,3 +26,12 @@ Route::get('/projects/{project}/plots', [PlotController::class, 'index'])->name(
 
 // キャラ管理へ
 Route::get('/projects/{project}/characters', [CharacterController::class, 'index'])->name('characters.index');
+
+// タスク詳細へ
+Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
+// タスクの更新
+Route::put('/projects/{project}/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
+// タスク追加へ
+Route::get('/projects/{project}/task/create', [TaskController::class, 'create'])->name('tasks.create');
+// タスクの追加処理
+Route::post('/projects/{project}', [TaskController::class, 'store'])->name('tasks.store');
