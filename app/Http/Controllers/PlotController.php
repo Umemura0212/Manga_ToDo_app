@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Plot;
 use App\Models\Project;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class PlotController extends Controller
 {
@@ -18,21 +19,16 @@ class PlotController extends Controller
             3 => '結',
             4 => 'ボツ',
         ];
-        foreach ($status as $num => $str) {
-            ${"plots" . $num} = Plot::query()
-                ->where("status", "=", $num)
-                ->get();
-        }
+        // プロット一覧取得
+        $plots = Plot::query()
+            ->get();
         return view('plot', [
             'project' => $project,
             'status' => $status,
-            'plots0' => $plots0,
-            'plots1' => $plots1,
-            'plots2' => $plots2,
-            'plots3' => $plots3,
-            'plots4' => $plots4,
+            'plots' => $plots,
         ]);
     }
+
     // 追加処理
     public function store(Request $request, Project $project)
     {
@@ -42,6 +38,22 @@ class PlotController extends Controller
             'status' => $request->integer('status'),
             'details' => $request->string('datails'),
         ]);
+        return redirect()->route('plots.index', $project);
+    }
+
+    // プロット画面の一括更新
+    public function update(Request $request, Project $project, Collection $plots)
+    {
+        //プロジェクトテーブルの更新
+        $project->update(['story' => $request->string('story'), 'page' => $request->integer('page'),]);
+        // プロットテーブルの更新
+        foreach ($plots as $plot) {
+            $plot->update([
+                'title' => $request->string("title{$plot->id}"),
+                'status' => $request->integer("status{$plot->id}"),
+                'details' => $request->string("details{$plot->id}"),
+            ]);
+        }
         return redirect()->route('plots.index', $project);
     }
 }

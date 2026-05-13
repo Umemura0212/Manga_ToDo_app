@@ -25,6 +25,8 @@ Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('p
 Route::get('/projects/{project}/plots', [PlotController::class, 'index'])->name('plots.index');
 // プロット追加
 Route::post('/projects/{project}/plots', [PlotController::class, 'store'])->name('plots.store');
+// プロットページ更新
+Route::put('/projects/{project}/plots', [PlotController::class, 'update'])->name('plots.update');
 
 // キャラ管理へ
 Route::get('/projects/{project}/characters', [CharacterController::class, 'index'])->name('characters.index');
