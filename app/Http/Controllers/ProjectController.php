@@ -12,7 +12,9 @@ class ProjectController extends Controller
     // プロジェクト詳細
     public function show(Request $request, Project $project)
     {
-        $tasks = Task::query()->get();
+        $tasks = Task::query()
+            ->where('project_id', '=', $project->id)
+            ->get();
         return view('project', ['project' => $project, 'tasks' => $tasks]);
     }
     // プロジェクト更新

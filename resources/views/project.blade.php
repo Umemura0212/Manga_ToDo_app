@@ -34,7 +34,7 @@
     <a href="{{ route('characters.index', $project) }}">キャラ管理</a>
     <h2>関連タスク一覧</h2>
     @foreach ($tasks as $task)
-        <a href="">{{ $task->title }}</a>
+        <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">{{ $task->title }}</a>
     @endforeach
     <a href="{{ route('menu.index') }}">戻る</a>
 </x-layout>
