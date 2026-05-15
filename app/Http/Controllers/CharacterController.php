@@ -57,4 +57,20 @@ class CharacterController extends Controller
         ]);
         return redirect()->route('characters.show', ['project' => $project, 'character' => $character,]);
     }
+
+    public function confirm(Request $request, Project $project, Character $character)
+    {
+        $kinds = 'キャラクター';
+        $del_name = $character->name;
+        $yes = route('characters.show', ['project' => $project, 'character' => $character,]);
+        $no = route('characters.show', ['project' => $project, 'character' => $character,]);
+        return view('delete_confirm', [
+            'project' => $project,
+            'character' => $character,
+            'kinds' => $kinds,
+            'del_name' => $del_name,
+            'yes' => $yes,
+            'no' => $no,
+        ]);
+    }
 }

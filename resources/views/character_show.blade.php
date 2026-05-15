@@ -21,5 +21,7 @@
         <input type="submit" value="更新">
     </form>
     <hr>
+    <a href="{{ route('characters.confirm', ['project' => $project, 'character' => $character]) }}">削除</a>
+    <hr>
     <a href="{{ route('characters.index', $project) }}">戻る</a>
 </x-layout>

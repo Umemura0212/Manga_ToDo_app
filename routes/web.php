@@ -36,6 +36,9 @@ Route::post('/projects/{project}/characters', [CharacterController::class, 'stor
 Route::get('/projects/{project}/characters/{character}', [CharacterController::class, 'show'])->name('characters.show');
 // キャラ更新
 Route::put('/projects/{project}/characters/{character}', [CharacterController::class, 'update'])->name('characters.update');
+// キャラ削除確認へ
+Route::get('/projects/{project}/characters/{character}/delete', [CharacterController::class, 'confirm'])->name('characters.confirm');
+// キャラ追加
 
 // タスク詳細へ
 Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
