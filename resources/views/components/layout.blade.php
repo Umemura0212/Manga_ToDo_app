@@ -12,7 +12,9 @@
 
 <body>
     <header></header>
-
+    @if (session('success'))
+        {{ $success }}
+    @endif
     <main>
         {{ $slot }}
     </main>

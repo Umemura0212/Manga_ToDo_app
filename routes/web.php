@@ -38,7 +38,8 @@ Route::get('/projects/{project}/characters/{character}', [CharacterController::c
 Route::put('/projects/{project}/characters/{character}', [CharacterController::class, 'update'])->name('characters.update');
 // キャラ削除確認へ
 Route::get('/projects/{project}/characters/{character}/delete', [CharacterController::class, 'confirm'])->name('characters.confirm');
-// キャラ追加
+// キャラ削除
+Route::delete('/projects/{project}/characters/{character}', [CharacterController::class, 'delete'])->name('characters.delete');
 
 // タスク詳細へ
 Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
