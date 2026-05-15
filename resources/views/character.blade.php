@@ -13,6 +13,7 @@
         <select name="gender">
             <option value="boy">男</option>
             <option value="girl">女</option>
+            <option value="other">その他</option>
         </select>
         <input type="text" name="name" placeholder="キャラクター名">
         <input type="submit" value="追加">

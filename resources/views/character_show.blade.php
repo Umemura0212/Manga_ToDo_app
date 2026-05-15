@@ -12,6 +12,7 @@
         <select name="gender">
             <option value="boy">男</option>
             <option value="girl"@if ($character->gender == 'girl') selected @endif>女</option>
+            <option value="other"@if ($character->gender == 'other') selected @endif>その他</option>
         </select>
         <br>
         <textarea name="personality" cols="30" rows="10" placeholder="性格を入力">{{ $character->personality }}</textarea>
