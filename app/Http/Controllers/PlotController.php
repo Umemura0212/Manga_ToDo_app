@@ -6,6 +6,7 @@ use App\Models\Plot;
 use App\Models\Project;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class PlotController extends Controller
 {
@@ -21,6 +22,7 @@ class PlotController extends Controller
         ];
         // プロット一覧取得
         $plots = Plot::query()
+            ->where('project_id', '=', $project->id)
             ->get();
         return view('plot', [
             'project' => $project,
@@ -42,16 +44,49 @@ class PlotController extends Controller
     }
 
     // プロット画面の一括更新
-    public function update(Request $request, Project $project, EloquentCollection $plots)
+    public function update(Request $request, Project $project,)
     {
         //プロジェクトテーブルの更新
         $project->update(['story' => $request->string('story'), 'page' => $request->integer('page'),]);
         // プロットテーブルの更新
-        foreach ($plots as $plot) {
+        $plots = $request->input('plot');
+        //$plotsは２次元配列　
+        // $requestの中身は
+        //         array (
+        //   '_token' => '2tvpf8gQMGmNc3lerOlLEnlCMYkAx05tL5fswoKS',
+        //   '_method' => 'PUT',
+        //   'story' => 'なんかすごい話',
+        //   'page' => '4',
+        //   'plot' =>
+        //   array (
+        //     1 =>
+        //     array (
+        //       'status' => '0',
+        //       'title' => '人物',
+        //       'details' => 'あ',
+        //     ),
+        //     4 =>
+        //     array (
+        //       'status' => '0',
+        //       'title' => '事件発生',
+        //       'details' => '最初',
+        //     ),
+        //     5 =>
+        //     array (
+        //       'status' => '0',
+        //       'title' => 'ああ',
+        //       'details' => NULL,
+        //     ),
+        //   ),
+        // )
+        foreach ($plots as $key => $val) {
+            $plot = Plot::query()
+                ->find($key);
+            // Log::debug($plots);
             $plot->update([
-                'title' => $request->string("title{$plot->id}"),
-                'status' => $request->integer("status{$plot->id}"),
-                'details' => $request->string("details{$plot->id}"),
+                'title' => $request->input("plot.{$key}.title"),
+                'status' => $request->input("plot.{$key}.status"),
+                'details' => $request->input("plot.{$key}.details"),
             ]);
         }
         return redirect()->route('plots.index', $project);

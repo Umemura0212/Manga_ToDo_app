@@ -14,14 +14,15 @@
             <h3>プロット（{{ $val }}）</h3>
             @foreach ($plots as $plot)
                 @if ($plot->status == $key)
-                    <select name="status{{ $plot->id }}">
+                    <select name="plot[{{ $plot->id }}][status]">
                         @foreach ($status as $num => $str)
                             <option value="{{ $num }}" @if ($num == $plot->status) selected @endif>
                                 {{ $str }}</option>
                         @endforeach
                     </select>
-                    <input type="text" name="title{{ $plot->id }}" value="{{ $plot->title }}">
-                    <textarea name="datails{{ $plot->id }}" cols="30" rows="2">{{ $plot->details }}</textarea>
+                    <input type="text" name="plot[{{ $plot->id }}][title]" value="{{ $plot->title }}" required>
+                    <textarea name="plot[{{ $plot->id }}][details]" cols="30" rows="2">{{ $plot->details }}</textarea>
+                    <br>
                 @endif
             @endforeach
         @endforeach
@@ -37,7 +38,7 @@
                 <option value="{{ $num }}">{{ $str }}</option>
             @endforeach
         </select>
-        <input type="text" name="title" placeholder="プロットの概要を入力">
+        <input type="text" name="title" placeholder="プロットの概要を入力" required>
         <textarea name="datails" cols="30" rows="2" placeholder="プロットの詳細（任意）"></textarea>
         <input type="submit" value="プロット追加">
     </form>
