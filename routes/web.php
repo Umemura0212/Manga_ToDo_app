@@ -49,3 +49,7 @@ Route::put('/projects/{project}/tasks/{task}', [TaskController::class, 'update']
 Route::get('/projects/{project}/task/create', [TaskController::class, 'create'])->name('tasks.create');
 // タスクの追加処理
 Route::post('/projects/{project}', [TaskController::class, 'store'])->name('tasks.store');
+// タスク削除確認へ
+Route::get('/projects/{project}/tasks/{task}/delete', [TaskController::class, 'confirm'])->name('tasks.confirm');
+// タスク削除
+Route::delete('/projects/{project}/tasks/{task}', [TaskController::class, 'delete'])->name('tasks.delete');

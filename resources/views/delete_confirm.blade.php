@@ -5,9 +5,9 @@
     「{{ $del_name }}」を削除してもよろしいですか？
     <hr>
     <form action="{{ $yes }}" method="POST">
-        @dump($character->name)
+        {{-- @dump($character->name) --}}
         @csrf
-        {{-- @method('DELETE') --}}
+        @method('DELETE')
         <input type="submit" value="削除する">
     </form>
     <a href="{{ $no }}">キャンセル</a>

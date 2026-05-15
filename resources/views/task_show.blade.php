@@ -24,6 +24,8 @@
         <input type="submit" value="更新">
     </form>
     <hr>
+    <a href="{{ route('tasks.confirm', ['project' => $project, 'task' => $task]) }}">削除</a>
+    <hr>
     {{-- 戻るはメニューとプロジェクト詳細で分岐したい --}}
     <a href="{{ route('projects.show', $project) }}">戻る</a>
 </x-layout>

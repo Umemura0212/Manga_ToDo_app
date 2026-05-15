@@ -45,4 +45,27 @@ class TaskController extends Controller
         ]);
         return redirect()->route('projects.show', $project);
     }
+    //タスク削除確認へ
+    public function confirm(Request $request, Project $project, Task $task)
+    {
+        $kinds = 'タスク';
+        $del_name = $task->title;
+        $yes = route('tasks.delete', ['project' => $project, 'task' => $task,]);
+        $no = route('tasks.show', ['project' => $project, 'task' => $task,]);
+        // dump($character->name);
+        return view('delete_confirm', [
+            'project' => $project,
+            'kinds' => $kinds,
+            'del_name' => $del_name,
+            'yes' => $yes,
+            'no' => $no,
+        ]);
+    }
+    // タスク削除
+    public function delete(Request $request, Project $project, Task $task)
+    {
+        // dump($character->name);
+        $task->delete();
+        return redirect()->route('projects.show', $project);
+    }
 }
