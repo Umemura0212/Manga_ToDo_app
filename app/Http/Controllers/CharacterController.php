@@ -23,7 +23,7 @@ class CharacterController extends Controller
     public function store(Request $request, Project $project)
     {
         $filename = $request->file('image')->getClientOriginalName();
-        $image_path = $request->file('image')->storeAs('image', $filename);
+        $image_path = $request->file('image')->storeAs('images', $filename);
         // dump($image_path);
         Character::create([
             'project_id' => $project->id,
