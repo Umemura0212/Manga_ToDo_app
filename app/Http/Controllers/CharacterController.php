@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Character;
 use App\Models\Project;
+use GrahamCampbell\ResultType\Success;
 use Illuminate\Http\Request;
 
 class CharacterController extends Controller
@@ -22,8 +23,12 @@ class CharacterController extends Controller
     // キャラ追加
     public function store(Request $request, Project $project)
     {
-        $filename = $request->file('image')->getClientOriginalName();
-        $image_path = $request->file('image')->storeAs('images', $filename);
+        if ($request->file('image') != null) {
+            $filename = $request->file('image')->getClientOriginalName();
+            $image_path = $request->file('image')->storeAs('images', $filename);
+        } else {
+            $image_path = null;
+        }
         // dump($image_path);
         Character::create([
             'project_id' => $project->id,
@@ -56,5 +61,31 @@ class CharacterController extends Controller
             'personality' => $request->string('personality'),
         ]);
         return redirect()->route('characters.show', ['project' => $project, 'character' => $character,]);
+    }
+
+    // キャラ削除確認
+    public function confirm(Request $request, Project $project, Character $character)
+    {
+        $kinds = 'キャラクター';
+        $del_name = $character->name;
+        $yes = route('characters.delete', ['project' => $project, 'character' => $character,]);
+        $no = route('characters.show', ['project' => $project, 'character' => $character,]);
+        // dump($character->name);
+        return view('delete_confirm', [
+            'project' => $project,
+            'character' => $character,
+            'kinds' => $kinds,
+            'del_name' => $del_name,
+            'yes' => $yes,
+            'no' => $no,
+        ]);
+    }
+
+    // キャラ削除
+    public function delete(Request $request, Project $project, Character $character)
+    {
+        // dump($character->name);
+        $character->delete();
+        return redirect()->route('characters.index', $project);
     }
 }

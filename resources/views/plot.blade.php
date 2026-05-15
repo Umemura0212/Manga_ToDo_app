@@ -1,5 +1,6 @@
 <x-layout title="プロット管理">
     <h1>プロット管理</h1>
+    <hr>
     <form action="{{ route('plots.update', $project) }}" method="POST">
         @csrf
         @method('PUT')
@@ -8,7 +9,7 @@
         <input type="text" name="story" value="{{ $project->story }}">
         <h3>総ページ</h3>
         <input type="number" name="page" min="1" step="1" value="{{ $project->page }}">
-
+        <hr>
         {{-- プロットテーブル --}}
         @foreach ($status as $key => $val)
             <h3>プロット（{{ $val }}）</h3>
@@ -42,5 +43,6 @@
         <textarea name="datails" cols="30" rows="2" placeholder="プロットの詳細（任意）"></textarea>
         <input type="submit" value="プロット追加">
     </form>
+    <hr>
     <a href="{{ route('projects.show', $project) }}">戻る</a>
 </x-layout>

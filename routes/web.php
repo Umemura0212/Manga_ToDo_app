@@ -20,6 +20,11 @@ Route::post('/projects', [ProjectController::class, 'store'])->name('projects.st
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
 // プロジェクト更新
 Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
+// プロジェクト削除確認へ
+Route::get('/projects/{project}/delete', [ProjectController::class, 'confirm'])->name('projects.confirm');
+// プロジェクト削除
+Route::delete('/projects/{project}', [ProjectController::class, 'delete'])->name('projects.delete');
+
 
 // プロット管理へ
 Route::get('/projects/{project}/plots', [PlotController::class, 'index'])->name('plots.index');
@@ -36,6 +41,10 @@ Route::post('/projects/{project}/characters', [CharacterController::class, 'stor
 Route::get('/projects/{project}/characters/{character}', [CharacterController::class, 'show'])->name('characters.show');
 // キャラ更新
 Route::put('/projects/{project}/characters/{character}', [CharacterController::class, 'update'])->name('characters.update');
+// キャラ削除確認へ
+Route::get('/projects/{project}/characters/{character}/delete', [CharacterController::class, 'confirm'])->name('characters.confirm');
+// キャラ削除
+Route::delete('/projects/{project}/characters/{character}', [CharacterController::class, 'delete'])->name('characters.delete');
 
 // タスク詳細へ
 Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
@@ -45,3 +54,7 @@ Route::put('/projects/{project}/tasks/{task}', [TaskController::class, 'update']
 Route::get('/projects/{project}/task/create', [TaskController::class, 'create'])->name('tasks.create');
 // タスクの追加処理
 Route::post('/projects/{project}', [TaskController::class, 'store'])->name('tasks.store');
+// タスク削除確認へ
+Route::get('/projects/{project}/tasks/{task}/delete', [TaskController::class, 'confirm'])->name('tasks.confirm');
+// タスク削除
+Route::delete('/projects/{project}/tasks/{task}', [TaskController::class, 'delete'])->name('tasks.delete');
