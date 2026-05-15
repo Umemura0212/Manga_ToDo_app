@@ -39,4 +39,22 @@ class CharacterController extends Controller
     {
         return view('character_show', ['project' => $project, 'character' => $character,]);
     }
+
+    // キャラ更新
+    public function update(Request $request, Project $project, Character $character)
+    {
+        $image_path = $character->image_path;
+        if ($request->file('image') != null) {
+            $filename = $request->file('image')->getClientOriginalName();
+            $image_path = $request->file('image')->storeAs('images', $filename);
+        }
+        $character->update([
+            'name' => $request->string('name'),
+            'gender' => $request->string('gender'),
+            'image_path' => $image_path,
+            'purpose' => $request->string('purpose'),
+            'personality' => $request->string('personality'),
+        ]);
+        return redirect()->route('characters.show', ['project' => $project, 'character' => $character,]);
+    }
 }
