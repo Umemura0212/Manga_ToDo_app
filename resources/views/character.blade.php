@@ -1,4 +1,16 @@
 <x-layout title="キャラ管理">
     <h1>キャラ管理</h1>
+    <h2>キャラクター一覧</h2>
+    <hr>
+    <h2>キャラ追加</h2>
+    <form action="{{ route('characters.store', $project) }}" method="POST">
+        <input type="file" name="image">
+        <select name="gender">
+            <option value="boy">男</option>
+            <option value="girl">女</option>
+        </select>
+        <input type="text" name="name" placeholder="キャラクター名">
+        <input type="submit" value="追加">
+    </form>
     <a href="{{ route('projects.show', $project) }}">戻る</a>
 </x-layout>

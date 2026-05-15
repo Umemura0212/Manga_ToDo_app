@@ -1,6 +1,6 @@
 <x-layout title="プロット管理">
     <h1>プロット管理</h1>
-    <form action="{{ route('plots.update', ['project' => $project, 'plots' => $plots]) }}" method="POST">
+    <form action="{{ route('plots.update', $project) }}" method="POST">
         @csrf
         @method('PUT')
         {{-- プロジェクトテーブル --}}
