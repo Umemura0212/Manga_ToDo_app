@@ -7,7 +7,7 @@
     @endforeach
     <hr>
     <h2>キャラ追加</h2>
-    <form action="{{ route('characters.store', $project) }}" method="POST">
+    <form action="{{ route('characters.store', $project) }}" method="POST" enctype='multipart/form-data'>
         <input type="file" name="image">
         <select name="gender">
             <option value="boy">男</option>

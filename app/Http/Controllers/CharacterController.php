@@ -22,11 +22,14 @@ class CharacterController extends Controller
     // キャラ追加
     public function store(Request $request, Project $project)
     {
+        $filename = $request->file('image')->getClientOriginalName();
+        $image_path = $request->file('image')->storeAs('image', $filename);
+        // dump($image_path);
         Character::create([
             'project_id' => $project->id,
             'name' => $request->string('name'),
             'gender' => $request->string('gender'),
-            'image' => $request->file('image'),
+            'image_path' => $image_path,
         ]);
         return redirect()->route('characters.index', $project);
     }

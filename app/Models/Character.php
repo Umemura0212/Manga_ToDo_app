@@ -13,6 +13,6 @@ class Character extends Model
         'gender',
         'personality',
         'purpose',
-        'image',
+        'image_path',
     ];
 }
