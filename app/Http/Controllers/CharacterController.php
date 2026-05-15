@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Character;
 use App\Models\Project;
 use Illuminate\Http\Request;
 
@@ -9,6 +10,51 @@ class CharacterController extends Controller
 {
     public function index(Request $request, Project $project)
     {
-        return view('character', ['project' => $project,]);
+        $characters = Character::query()
+            ->where('project_id', '=', $project->id)
+            ->get();
+        return view('character', [
+            'project' => $project,
+            'characters' => $characters,
+        ]);
+    }
+
+    // キャラ追加
+    public function store(Request $request, Project $project)
+    {
+        $filename = $request->file('image')->getClientOriginalName();
+        $image_path = $request->file('image')->storeAs('images', $filename);
+        // dump($image_path);
+        Character::create([
+            'project_id' => $project->id,
+            'name' => $request->string('name'),
+            'gender' => $request->string('gender'),
+            'image_path' => $image_path,
+        ]);
+        return redirect()->route('characters.index', $project);
+    }
+
+    //キャラ詳細へ
+    public function show(Request $request, Project $project, Character $character)
+    {
+        return view('character_show', ['project' => $project, 'character' => $character,]);
+    }
+
+    // キャラ更新
+    public function update(Request $request, Project $project, Character $character)
+    {
+        $image_path = $character->image_path;
+        if ($request->file('image') != null) {
+            $filename = $request->file('image')->getClientOriginalName();
+            $image_path = $request->file('image')->storeAs('images', $filename);
+        }
+        $character->update([
+            'name' => $request->string('name'),
+            'gender' => $request->string('gender'),
+            'image_path' => $image_path,
+            'purpose' => $request->string('purpose'),
+            'personality' => $request->string('personality'),
+        ]);
+        return redirect()->route('characters.show', ['project' => $project, 'character' => $character,]);
     }
 }

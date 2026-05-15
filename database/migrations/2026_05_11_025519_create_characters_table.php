@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('gender', 30)->nullable();
             $table->text('personality')->nullable();
             $table->text('purpose')->nullable();
-            $table->binary('image')->nullable();
+            $table->string('image_path', 70)->nullable();
             $table->boolean('is_archive')->default(false);
             $table->softDeletes()->nullable();
         });

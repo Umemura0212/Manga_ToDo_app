@@ -30,6 +30,12 @@ Route::put('/projects/{project}/plots', [PlotController::class, 'update'])->name
 
 // キャラ管理へ
 Route::get('/projects/{project}/characters', [CharacterController::class, 'index'])->name('characters.index');
+// キャラ追加
+Route::post('/projects/{project}/characters', [CharacterController::class, 'store'])->name('characters.store');
+// キャラ詳細へ
+Route::get('/projects/{project}/characters/{character}', [CharacterController::class, 'show'])->name('characters.show');
+// キャラ更新
+Route::put('/projects/{project}/characters/{character}', [CharacterController::class, 'update'])->name('characters.update');
 
 // タスク詳細へ
 Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
