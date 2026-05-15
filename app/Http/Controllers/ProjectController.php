@@ -40,4 +40,28 @@ class ProjectController extends Controller
         ]);
         return redirect()->route('projects.show', $project);
     }
+
+    //プロジェクト削除確認へ
+    public function confirm(Request $request, Project $project)
+    {
+        $kinds = 'プロジェクト';
+        $del_name = $project->name;
+        $yes = route('projects.delete', $project);
+        $no = route('projects.show', $project);
+
+        return view('delete_confirm', [
+            'project' => $project,
+            'kinds' => $kinds,
+            'del_name' => $del_name,
+            'yes' => $yes,
+            'no' => $no,
+        ]);
+    }
+    // プロジェクト削除
+    public function delete(Request $request, Project $project)
+    {
+        // dump($character->name);
+        $project->delete();
+        return redirect()->route('menu.index');
+    }
 }

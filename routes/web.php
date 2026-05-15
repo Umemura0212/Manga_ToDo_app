@@ -20,6 +20,11 @@ Route::post('/projects', [ProjectController::class, 'store'])->name('projects.st
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
 // プロジェクト更新
 Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
+// プロジェクト削除確認へ
+Route::get('/projects/{project}/delete', [ProjectController::class, 'confirm'])->name('projects.confirm');
+// プロジェクト削除
+Route::delete('/projects/{project}', [ProjectController::class, 'delete'])->name('projects.delete');
+
 
 // プロット管理へ
 Route::get('/projects/{project}/plots', [PlotController::class, 'index'])->name('plots.index');

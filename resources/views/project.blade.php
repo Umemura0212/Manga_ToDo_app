@@ -39,5 +39,6 @@
     <hr>
     <a href="{{ route('tasks.create', $project) }}">タスク追加</a>
     <hr>
+    <a href="{{ route('projects.confirm', $project) }}">プロジェクトの削除</a>
     <a href="{{ route('menu.index') }}">戻る</a>
 </x-layout>
