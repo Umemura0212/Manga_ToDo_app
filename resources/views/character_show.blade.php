@@ -1,5 +1,6 @@
 <x-layout title="キャラ詳細">
     <h1>キャラ詳細</h1>
+    <hr>
     <img src="{{ asset("storage/$character->image_path") }}" alt="キャラ画像">
     <form action="{{ route('characters.update', ['project' => $project, 'character' => $character]) }}" method="POST"
         enctype='multipart/form-data'>
@@ -18,5 +19,6 @@
 
         <input type="submit" value="更新">
     </form>
+    <hr>
     <a href="{{ route('characters.index', $project) }}">戻る</a>
 </x-layout>

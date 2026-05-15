@@ -1,5 +1,6 @@
 <x-layout title="キャラ管理">
     <h1>キャラ管理</h1>
+    <hr>
     <h2>キャラクター一覧</h2>
     @foreach ($characters as $character)
         <a href="{{ route('characters.show', ['project' => $project, 'character' => $character]) }}">
@@ -16,5 +17,6 @@
         <input type="text" name="name" placeholder="キャラクター名">
         <input type="submit" value="追加">
     </form>
+    <hr>
     <a href="{{ route('projects.show', $project) }}">戻る</a>
 </x-layout>
