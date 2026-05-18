@@ -21,5 +21,6 @@ class Project extends Model
         'finishing_progress',
         'story',
         'page',
+        'total',
     ];
 }

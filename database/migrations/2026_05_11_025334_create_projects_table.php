@@ -21,6 +21,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('draft_progress')->default(0);
             $table->unsignedTinyInteger('line_progress')->default(0);
             $table->unsignedTinyInteger('finishing_progress')->default(0);
+            $table->unsignedTinyInteger('total')->default(0);
             $table->string('story', 50)->nullable();
             $table->unsignedInteger('page')->nullable();
             $table->softDeletes()->nullable();

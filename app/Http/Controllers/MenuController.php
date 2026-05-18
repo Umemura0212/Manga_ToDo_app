@@ -28,7 +28,12 @@ class MenuController extends Controller
         }
 
         // プロジェクト一覧表示
-        $projects = Project::query()->get();
+        $actives = Project::query()
+            ->where('total', '!=', '100')
+            ->get();
+        $fins = Project::query()
+            ->where('total', '=', '100')
+            ->get();
         // 期限の近いタスク一覧
         $week_ago = Carbon::today()->addDay(7);
         $tasks = Task::query()
@@ -36,10 +41,13 @@ class MenuController extends Controller
             ->where('status', '!=', '2')
             ->orderby('task_limit', 'asc')
             ->get();
-
+        // タブ切替
+        $tab = $request->string('tab')->toString() ?: 'active';
         return view('menu', [
-            'projects' => $projects,
+            'actives' => $actives,
+            'fins' => $fins,
             'tasks' => $tasks,
+            'tab' => $tab,
         ]);
     }
 }
