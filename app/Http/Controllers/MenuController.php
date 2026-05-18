@@ -34,6 +34,7 @@ class MenuController extends Controller
         $tasks = Task::query()
             ->where('task_limit', '<', $week_ago)
             ->where('status', '!=', '2')
+            ->orderby('task_limit', 'asc')
             ->get();
 
         return view('menu', [
