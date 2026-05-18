@@ -36,6 +36,18 @@
             @endforeach
         </tbody>
     </table>
+    @forelse ($mon_tasks as $task)
+        @foreach ($projects as $pro)
+            @if ($pro->id == $task->project_id)
+                {{ $pro->name }}/
+                <a href="{{ route('tasks.show', ['project' => $pro, 'task' => $task]) }}">{{ $task->title }}</a>
+                /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+            @endif
+        @endforeach
+        <br>
+    @empty
+        この月のタスクはありません。
+    @endforelse
     <hr>
     <h2>プロジェクト一覧</h2>
     <a href="{{ route('menu.index', ['tab' => 'active']) }}">未完了</a>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\Task;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
@@ -93,12 +94,20 @@ class MenuController extends Controller
         if (!empty($week)) {
             $weeks[] = $week; // 最後の週
         }
+
+        // 一か月分のタスク
+        $day1 = "{$viewmon}-1";
+        $day2 = "{$viewmon}-{$day_count}";
+        $mon_tasks = Task::query()
+            ->whereBetween('task_limit', [$day1, $day2])
+            ->get();
         return [
             'weeks' => $weeks,
             'prev' => $prev,
             'next' => $next,
             'tomon' => $tomon,
             'viewmon' => $viewmon,
+            'mon_tasks' => $mon_tasks,
         ];
     }
 }
