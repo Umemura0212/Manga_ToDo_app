@@ -48,9 +48,18 @@
         </select>
         <input type="submit" value="検索">
     </form>
-    @foreach ($tasks as $task)
-        <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">{{ $task->title }}</a><br>
-    @endforeach
+    @forelse ($tasks as $task)
+        @foreach ($options as $val => $str)
+            @if ($val == $task->status)
+                {{ $str }}
+            @endif
+        @endforeach/
+        <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">{{ $task->title }}</a>
+        {{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+        <br>
+    @empty
+        条件に一致したタスクはありません。
+    @endforelse
     <hr>
     <a href="{{ route('tasks.create', $project) }}">タスク追加</a>
     <hr>
