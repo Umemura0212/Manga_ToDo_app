@@ -11,7 +11,7 @@
         <h2>タスク名</h2>
         <input type="text" name="title" value="{{ $task->title }}" required>
         <input type="date" name="task_limit" value="{{ $task->task_limit }}">
-        <select name="status" @if ($task->status == 3) style="pointer-events: none;" @endif>
+        <select name="status">
             @foreach ($status as $num => $name)
                 <option value="{{ $num }}" @if ($num == $task->status) selected @endif>
                     {{ $name }}

@@ -13,9 +13,9 @@ class ProjectController extends Controller
     public function show(Request $request, Project $project)
     {
         // 検索条件準備
-        $status = $request->integer('status');
+        $status = $request->input('status');
         $sort = $request->string('sort');
-        if ($status === null) $status = 4;
+        if ($status === null) $status = '4';
         if ($sort != 'desc') $sort = 'asc';
 
         // 検索条件
