@@ -5,12 +5,17 @@
     <h2>カレンダー</h2>
     <hr>
     <h2>プロジェクト一覧</h2>
-    @foreach ($projects as $pro)
+    <a href="{{ route('menu.index', ['tab' => 'active']) }}">未完了</a>
+    <a href="{{ route('menu.index', ['tab' => 'fin']) }}">完了</a>
+    <hr>
+    @forelse (($tab == 'active'? $actives : $fins) as $pro)
         <a href="{{ route('projects.show', $pro) }}">{{ $pro->name }}</a><br>
-    @endforeach
+    @empty
+        プロジェクトはありません。
+    @endforelse
 
     <form action="{{ route('projects.store') }}" method="POST">
-        <input type="text" name="name" placeholder="新規プロジェクト名">
+        <input type="text" name="name" placeholder="新規プロジェクト名" required>
         <input type="submit" value="追加">
     </form>
     <hr>

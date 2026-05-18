@@ -50,6 +50,19 @@ class ProjectController extends Controller
     public function update(Request $request, Project $project)
     {
         $project->update($request->all());
+        // トータル更新
+        $progress = [
+            'plot_progress' => 0.1,
+            'name_progress' => 0.2,
+            'draft_progress' => 0.2,
+            'line_progress' => 0.3,
+            'finishing_progress' => 0.2,
+        ];
+        $total = 0;
+        foreach ($progress as $column => $val) {
+            $total += $project->$column * $val;
+        }
+        $project->update(['total' => floor($total)]);
         return redirect()->route('projects.show', $project);
     }
     // プロジェクト追加
@@ -64,6 +77,7 @@ class ProjectController extends Controller
             'draft_progress' => 0,
             'line_progress' => 0,
             'finishing_progress' => 0,
+            'total' => 0,
             'story' => '',
             'page' => null,
         ]);

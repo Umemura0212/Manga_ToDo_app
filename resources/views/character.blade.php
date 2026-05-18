@@ -15,7 +15,7 @@
             <option value="girl">女</option>
             <option value="other">その他</option>
         </select>
-        <input type="text" name="name" placeholder="キャラクター名">
+        <input type="text" name="name" placeholder="キャラクター名" required>
         <input type="submit" value="追加">
     </form>
     <hr>

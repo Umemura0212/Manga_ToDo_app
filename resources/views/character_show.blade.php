@@ -8,7 +8,7 @@
         @method('PUT')
         <input type="file" name="image">
         <br>
-        <input type="text" name="name" value="{{ $character->name }}">
+        <input type="text" name="name" value="{{ $character->name }}" required>
         <select name="gender">
             <option value="boy">男</option>
             <option value="girl"@if ($character->gender == 'girl') selected @endif>女</option>
