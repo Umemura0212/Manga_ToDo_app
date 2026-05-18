@@ -18,10 +18,12 @@ class TaskController extends Controller
             2 => '完了',
             3 => '期限切れ',
         ];
+        $is_over = $task->limit < Carbon::today();
         return view('task_show', [
             'project' => $project,
             'task' => $task,
             'status' => $status,
+            'is_over' => $is_over,
         ]);
     }
     // タスク更新
@@ -30,7 +32,7 @@ class TaskController extends Controller
         $task->update($request->all());
         // タスク更新
         $limit = $task->task_limit;
-        if ($limit != null && $limit < Carbon::today() && $task->status != 2) {
+        if ($limit != null && $limit < Carbon::today()->subDay(1) && $task->status != 2) {
             $task->update(['status' => 3,]);
         }
 
