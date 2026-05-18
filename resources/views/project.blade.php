@@ -9,7 +9,7 @@
         <input type="text" name="name" value="{{ $project->name }}">
         <input type="date" name="project_limit" value="{{ $project->project_limit }}">
         {{-- グラフ表示 --}}
-        <h2>進捗度グラフ</h2>
+        <h2>進捗度グラフ（計：{{ $project->total }}）</h2>
         <p>プロット</p>
         <input type="number" name="plot_progress" min="0" max="100" value="{{ $project->plot_progress }}">
         <p>ネーム</p>
