@@ -15,7 +15,7 @@
     @endforelse
 
     <form action="{{ route('projects.store') }}" method="POST">
-        <input type="text" name="name" placeholder="新規プロジェクト名">
+        <input type="text" name="name" placeholder="新規プロジェクト名" required>
         <input type="submit" value="追加">
     </form>
     <hr>
