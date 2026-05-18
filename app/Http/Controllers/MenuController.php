@@ -17,13 +17,22 @@ class MenuController extends Controller
 {
     public function index(Request $request)
     {
+        // タスク更新
+        $all_task = Task::query()
+            ->where('status', '!=', '2')
+            ->get();
+        foreach ($all_task as $task) {
+            if ($task->task_limit < Carbon::today()) {
+                $task->update(['status' => 3,]);
+            }
+        }
 
         // プロジェクト一覧表示
         $projects = Project::query()->get();
         // 期限の近いタスク一覧
-        $week = Carbon::today()->addDay(7);
+        $week_ago = Carbon::today()->addDay(7);
         $tasks = Task::query()
-            ->where('task_limit', '<', $week)
+            ->where('task_limit', '<', $week_ago)
             ->where('status', '!=', '2')
             ->get();
 
