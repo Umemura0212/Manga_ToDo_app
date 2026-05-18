@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\Task;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class TaskController extends Controller
@@ -17,16 +18,24 @@ class TaskController extends Controller
             2 => '完了',
             3 => '期限切れ',
         ];
+        $is_over = $task->limit < Carbon::today();
         return view('task_show', [
             'project' => $project,
             'task' => $task,
             'status' => $status,
+            'is_over' => $is_over,
         ]);
     }
     // タスク更新
     public function update(Request $request, Project $project, Task $task)
     {
         $task->update($request->all());
+        // タスク更新
+        $limit = $task->task_limit;
+        if ($limit != null && $limit < Carbon::today()->subDay(1) && $task->status != 2) {
+            $task->update(['status' => 3,]);
+        }
+
         return redirect()->route('tasks.show', ['project' => $project, 'task' => $task,]);
     }
     // タスク追加ページへ

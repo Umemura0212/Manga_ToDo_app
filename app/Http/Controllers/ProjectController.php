@@ -5,17 +5,46 @@ namespace App\Http\Controllers;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use App\Models\Task;
-
+use Illuminate\Database\Eloquent\Builder;
 
 class ProjectController extends Controller
 {
     // プロジェクト詳細
     public function show(Request $request, Project $project)
     {
+        // 検索条件準備
+        $status = $request->input('status');
+        $sort = $request->string('sort');
+        if ($status === null) $status = '4';
+        if ($sort != 'desc') $sort = 'asc';
+
+        // 検索条件
         $tasks = Task::query()
             ->where('project_id', '=', $project->id)
+            ->when(
+                $status != 4,
+                fn(Builder $query) => $query->where('status', '=', $status)
+            )
+            ->orderByRaw('task_limit is null desc')
+            ->orderby('task_limit', $sort)
+            ->orderby('status', 'asc')
             ->get();
-        return view('project', ['project' => $project, 'tasks' => $tasks]);
+        // 表示用
+        $options = [
+            4 => 'すべて',
+            0 => '未着手',
+            1 => '進行中',
+            2 => '完了',
+            3 => '期限切れ',
+        ];
+        // リターン
+        return view('project', [
+            'project' => $project,
+            'tasks' => $tasks,
+            'status' => $status,
+            'sort' => $sort,
+            'options' => $options,
+        ]);
     }
     // プロジェクト更新
     public function update(Request $request, Project $project)

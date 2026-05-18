@@ -13,7 +13,8 @@
         <input type="date" name="task_limit" value="{{ $task->task_limit }}">
         <select name="status">
             @foreach ($status as $num => $name)
-                <option value="{{ $num }}" @if ($num == $task->status) selected @endif>
+                <option value="{{ $num }}" @if ($is_over && $num == 3) disabled @endif
+                    @if ($num == $task->status) selected @endif>
                     {{ $name }}
                 </option>
             @endforeach

@@ -16,5 +16,17 @@
     <hr>
 
     <h2>期限の近いタスク</h2>
+    @forelse ($tasks as $task)
+        @foreach ($projects as $pro)
+            @if ($pro->id == $task->project_id)
+                {{ $pro->name }}/
+                <a href="{{ route('tasks.show', ['project' => $pro, 'task' => $task]) }}">{{ $task->title }}</a>
+                /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+            @endif
+        @endforeach
+        <br>
+    @empty
+        期限の近いタスクはありません。
+    @endforelse
 
 </x-layout>
