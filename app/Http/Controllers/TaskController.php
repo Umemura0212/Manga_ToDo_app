@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\Task;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class TaskController extends Controller
@@ -27,6 +28,12 @@ class TaskController extends Controller
     public function update(Request $request, Project $project, Task $task)
     {
         $task->update($request->all());
+        // タスク更新
+        $limit = $task->task_limit;
+        if ($limit != null && $limit < Carbon::today() && $task->status != 2) {
+            $task->update(['status' => 3,]);
+        }
+
         return redirect()->route('tasks.show', ['project' => $project, 'task' => $task,]);
     }
     // タスク追加ページへ
