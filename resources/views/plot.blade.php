@@ -8,7 +8,7 @@
         <h2>ストーリー概要</h2>
         <input type="text" name="story" value="{{ $project->story }}">
         <h3>総ページ</h3>
-        <input type="number" name="page" min="1" step="1" value="{{ $project->page }}">
+        <input type="number" name="page" min="0" step="1" value="{{ $project->page }}">
         <hr>
         {{-- プロットテーブル --}}
         @foreach ($status as $key => $val)

@@ -79,15 +79,17 @@ class PlotController extends Controller
         //     ),
         //   ),
         // )
-        foreach ($plots as $key => $val) {
-            $plot = Plot::query()
-                ->find($key);
-            // Log::debug($plots);
-            $plot->update([
-                'title' => $request->input("plot.{$key}.title"),
-                'status' => $request->input("plot.{$key}.status"),
-                'details' => $request->input("plot.{$key}.details"),
-            ]);
+        if ($plots != null) {
+            foreach ($plots as $key => $val) {
+                $plot = Plot::query()
+                    ->find($key);
+                // Log::debug($plots);
+                $plot->update([
+                    'title' => $request->input("plot.{$key}.title"),
+                    'status' => $request->input("plot.{$key}.status"),
+                    'details' => $request->input("plot.{$key}.details"),
+                ]);
+            }
         }
         return redirect()->route('plots.index', $project);
     }
