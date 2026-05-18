@@ -55,7 +55,7 @@
             @endif
         @endforeach/
         <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">{{ $task->title }}</a>
-        {{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+        /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
         <br>
     @empty
         条件に一致したタスクはありません。
