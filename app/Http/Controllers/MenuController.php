@@ -57,11 +57,8 @@ class MenuController extends Controller
     protected function calendar()
     {
         //今月の年月を表示
-        //もし ym が無かったら ○○ を使うという意味
+        //もし ym が無かったら 今月を取得
         $ym = request('ym', date('Y-m'));
-        if (request('tomon') != null) {
-            $ym = request('tomon', date('Y-m'));
-        }
         $viewmon = $ym;
         // 今月の1日を取得
         $timestamp = strtotime($ym . '-01');
@@ -80,7 +77,7 @@ class MenuController extends Controller
         //strtotime("時間のずらし方", 基準の時間)やstrtotime("文字の日時")として使う。文字列で認識されている数字をコンピューターが使える数字に変える
         $prev = date('Y-m', strtotime('-1 month', $timestamp));
         $next = date('Y-m', strtotime('+1 month', $timestamp));
-
+        // カレンダー配列作成
         for ($day = 1; $day <= $day_count; $day++, $youbi++) {
             $week[] = $day;
             if (($youbi % 7) == 6) {
