@@ -22,7 +22,7 @@ class MenuController extends Controller
             ->where('status', '!=', '2')
             ->get();
         foreach ($all_task as $task) {
-            if ($task->task_limit < Carbon::today()) {
+            if ($task->task_limit < Carbon::today()->subDay(1)) {
                 $task->update(['status' => 3,]);
             }
         }
