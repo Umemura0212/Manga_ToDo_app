@@ -13,6 +13,7 @@ class CharacterController extends Controller
     {
         $characters = Character::query()
             ->where('project_id', '=', $project->id)
+            ->orderby('is_archive', 'asc')
             ->get();
         return view('character', [
             'project' => $project,
@@ -87,6 +88,14 @@ class CharacterController extends Controller
     {
         // dump($character->name);
         $character->delete();
+        return redirect()->route('characters.index', $project);
+    }
+
+    public function archive(Request $request, Project $project, Character $character)
+    {
+        $archive = (bool)$request->input('is_archive');
+        var_dump($archive);
+        $character->update(['is_archive' => $archive]);
         return redirect()->route('characters.index', $project);
     }
 }
