@@ -44,10 +44,9 @@
             // form.requestSubmit()
             // const archive = element.checked;
 
-            /* post送信する */
+            // post送信
             const form = document.createElement('form');
             form.action = element.dataset.url;
-
             form.method = 'post';
 
             // 送信データ作成
