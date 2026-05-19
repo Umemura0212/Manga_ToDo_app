@@ -45,6 +45,8 @@ Route::put('/projects/{project}/characters/{character}', [CharacterController::c
 Route::get('/projects/{project}/characters/{character}/delete', [CharacterController::class, 'confirm'])->name('characters.confirm');
 // キャラ削除
 Route::delete('/projects/{project}/characters/{character}', [CharacterController::class, 'delete'])->name('characters.delete');
+// キャラのアーカイブ切替
+Route::post('/projects/{project}/characters/{character}', [CharacterController::class, 'archive'])->name('characters.archive');
 
 // タスク詳細へ
 Route::get('/projects/{project}/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
