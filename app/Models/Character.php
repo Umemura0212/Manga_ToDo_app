@@ -18,5 +18,6 @@ class Character extends Model
         'personality',
         'purpose',
         'image_path',
+        'is_archive',
     ];
 }

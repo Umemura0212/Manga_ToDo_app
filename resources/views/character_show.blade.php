@@ -16,8 +16,11 @@
         </select>
         <br>
         <textarea name="personality" cols="30" rows="10" placeholder="性格を入力">{{ $character->personality }}</textarea>
-        <textarea name="purpose" cols="30" rows="10" placeholder="行動原理や目的を入力">{{ $character->purpose }}</textarea>
+        <textarea name="purpose" cols="30" rows="10" placeholder="行動原理や目的を入力">{{ $character->purpose }}</textarea><br>
 
+        <label for="is_archive"><input type="checkbox" name="is_archive" id="is_archive" value="1"
+                @checked($character->is_archive)>アーカイブ</label>
+        <br>
         <input type="submit" value="更新">
     </form>
     <hr>

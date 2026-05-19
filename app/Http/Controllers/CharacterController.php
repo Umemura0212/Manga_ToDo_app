@@ -59,6 +59,7 @@ class CharacterController extends Controller
             'image_path' => $image_path,
             'purpose' => $request->string('purpose'),
             'personality' => $request->string('personality'),
+            'is_archive' => $request->input('is_archive') == 1,
         ]);
         return redirect()->route('characters.show', ['project' => $project, 'character' => $character,]);
     }
