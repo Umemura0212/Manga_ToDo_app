@@ -7,7 +7,7 @@
         <input type="month" name="ym" value="{{ $viewmon }}">
         <input type="submit" value="表示月選択"><br>
     </form>
-    <table class="calendar">
+    <table class="bg-white p-7 rounded-xl shadow-lg m-5">
         <thead>
             <tr>
                 <th>日</th>
@@ -20,7 +20,6 @@
             </tr>
         </thead>
         <tbody>
-            {{-- 「?」→URLに「データをくっつけますよ」という合図。 --}}
             <a href="?ym={{ $prev }}">← 前月</a>
             /<a href="?ym={{ $tomon }}">リセット</a>/
             <a href="?ym={{ $next }}">次月 →</a>
@@ -30,7 +29,9 @@
                         @if ($day === null)
                             <td></td>
                         @else
-                            <td>{{ $day }}</td>
+                            <td class="bg-white p-7 border shadow-md">
+                                <div class="top-1">{{ $day }}</div>
+                            </td>
                         @endif
                     @endforeach
             @endforeach
