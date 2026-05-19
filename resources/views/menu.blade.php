@@ -37,7 +37,7 @@
         </tbody>
     </table>
     @forelse ($mon_tasks as $task)
-        @foreach ($projects as $pro)
+        @foreach ($actives->concat($fins) as $pro)
             @if ($pro->id == $task->project_id)
                 {{ $pro->name }}/
                 <a href="{{ route('tasks.show', ['project' => $pro, 'task' => $task]) }}">{{ $task->title }}</a>
@@ -67,7 +67,7 @@
 
     <h2>期限の近いタスク</h2>
     @forelse ($tasks as $task)
-        @foreach ($projects as $pro)
+        @foreach ($actives->concat($fins) as $pro)
             @if ($pro->id == $task->project_id)
                 {{ $pro->name }}/
                 <a href="{{ route('tasks.show', ['project' => $pro, 'task' => $task]) }}">{{ $task->title }}</a>
