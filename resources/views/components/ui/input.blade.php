@@ -1,0 +1,13 @@
+@props(['name', 'label' => null, 'holder' => null, 'type', 'value' => null, 'add' => null])
+
+<div class="space-y-1">
+    @if ($label)
+        <label>{{ $label }}</label>
+    @endif
+
+    <input type="{{ $type }}" value="{{ $value }}" placeholder="{{ $holder }}"
+        name="{{ $name }}" {{ $add }}
+        {{ $attributes->merge([
+            'class' => 'max-w-4/5 rounded border px-3 py-2',
+        ]) }}>
+</div>
