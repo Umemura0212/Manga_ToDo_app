@@ -92,6 +92,10 @@ class MenuController extends Controller
         // empty()は、変数が空（null、0、空文字、false、空配列など）であるかを確認する
         //残っている場合は配列に追加される
         if (!empty($week)) {
+            $count = 7 - count($week);
+            for ($i = 0; $i < $count; $i++) {
+                $week[] = null;
+            }
             $weeks[] = $week; // 最後の週
         }
 
