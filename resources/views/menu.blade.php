@@ -2,7 +2,7 @@
 <x-layout title="メインメニュー">
     <x-ui.h1>menu</x-ui.h1>
     <hr>
-    <h2>カレンダー</h2>
+    <x-ui.h2>カレンダー</x-ui.h2>
     <form action="{{ route('menu.index') }}" method="GET">
         <input type="month" name="ym" value="{{ $viewmon }}">
         <input type="submit" value="表示月選択"><br>

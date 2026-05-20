@@ -7,7 +7,7 @@
         <div class="space-y-1">
             @foreach ($tasks as $task)
                 @if ($task->task_limit == $dateKey)
-                    <x-calendar.task-card :task="$task" :projects="$projects" />
+                    <x-calendar.task_card :task="$task" :projects="$projects" />
                 @endif
             @endforeach
         </div>
