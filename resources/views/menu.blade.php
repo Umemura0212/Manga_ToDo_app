@@ -1,6 +1,6 @@
 {{-- メインメニュー --}}
 <x-layout title="メインメニュー">
-    <h1>menu</h1>
+    <x-ui.h1>menu</x-ui.h1>
     <hr>
     <h2>カレンダー</h2>
     <form action="{{ route('menu.index') }}" method="GET">
@@ -19,7 +19,9 @@
     <a href="{{ route('menu.index', ['tab' => 'fin']) }}">完了</a>
     <hr>
     @forelse (($tab == 'active'? $actives : $fins) as $pro)
-        <a href="{{ route('projects.show', $pro) }}">{{ $pro->name }}</a><br>
+        <x-ui.card class="w-2/6">
+            <a href="{{ route('projects.show', $pro) }}">{{ $pro->name }}</a><br>
+        </x-ui.card>
     @empty
         プロジェクトはありません。
     @endforelse
