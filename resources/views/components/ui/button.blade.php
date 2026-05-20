@@ -7,8 +7,8 @@
     $base = 'px-4 py-2 rounded text-sm font-medium';
 
     $styles = [
-        'primary' => 'bg-blue-500 text-white hover:bg-blue-600',
-        'danger' => 'bg-red-500 text-white hover:bg-red-600',
+        'primary' => 'border-2 bg-slate-100 text-slate-500 hover:bg-slate-400 hover:text-white',
+        'danger' => 'border-2 bg-red-100 text-red-500 hover:bg-red-400 hover:text-white',
         'secondary' => 'bg-gray-200 hover:bg-gray-300',
     ];
 @endphp

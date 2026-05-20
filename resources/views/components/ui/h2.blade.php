@@ -1,5 +1,5 @@
 <h2 {{ $attributes->merge([
-    'class' => 'p-4 mt-1 text-3xl',
+    'class' => 'p-2 mt-1 text-4xl',
 ]) }}>
     {{ $slot }}
 </h2>
