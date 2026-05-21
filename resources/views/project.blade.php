@@ -1,6 +1,4 @@
 <x-layout title="プロジェクト詳細">
-    <x-ui.h1>プロジェクト詳細</x-ui.h1>
-    <hr>
     <x-ui.grid>
         <x-ui.panel>
             {{-- プロジェクトページの更新フォーム --}}
@@ -8,11 +6,17 @@
                 @csrf
                 @method('PUT')
                 <h2 class="text-3xl">プロジェクト名</h2>
-                <div class="flex m-2">
-                    <x-ui.input type="text" name="name" holder="プロジェクト名" add="required" value="{{ $project->name }}"
-                        class="text-xl"></x-ui.input>
-                    <x-ui.input type="date" name="project_limit" value="{{ $project->project_limit }}"
-                        class="w-50"></x-ui.input>
+                <div class="flex justify-between mb-2">
+                    <div class="flex">
+                        <x-ui.input type="text" name="name" holder="プロジェクト名" add="required"
+                            value="{{ $project->name }}" class="text-xl"></x-ui.input>
+                        <x-ui.input type="date" name="project_limit" value="{{ $project->project_limit }}"
+                            class="w-50"></x-ui.input>
+                    </div>
+                    <div class="flex">
+                        <a href="{{ route('plots.index', $project) }}"><x-ui.a>プロット管理</x-ui.a></a>
+                        <a href="{{ route('characters.index', $project) }}"><x-ui.a>キャラ管理</x-ui.a></a>
+                    </div>
                 </div>
                 <hr>
                 {{-- グラフ表示 --}}
@@ -31,23 +35,21 @@
                 {{-- プロジェクトメモ --}}
                 <hr>
                 <h2 class="text-3xl">メモ</h2>
-                <textarea name="memo" placeholder="メモを記入">{{ $project->memo }}</textarea>
+                <x-ui.textarea name="memo" holder="メモを記入">{{ $project->memo }}</x-ui.textarea>
                 {{-- 更新 --}}
                 <br>
-                <div class="flex gap-5 justify-center">
+                <div class="flex gap-5 justify-end">
                     <x-ui.button type="submit">更新</x-ui.button>
                     <a href="{{ route('projects.confirm', $project) }}" class="block"><x-ui.a var="button">
                             プロジェクトの削除</x-ui.a></a>
                 </div>
             </form>
-            <hr>
-            <div class="flex gap-5">
-                <a href="{{ route('plots.index', $project) }}"><x-ui.a>プロット管理</x-ui.a></a>
-                <a href="{{ route('characters.index', $project) }}"><x-ui.a>キャラ管理</x-ui.a></a>
-            </div>
         </x-ui.panel>
         <x-ui.panel>
-            <x-ui.h2>関連タスク一覧</x-ui.h2>
+            <div class="flex justify-between">
+                <x-ui.h2>関連タスク一覧</x-ui.h2>
+                <a href="{{ route('tasks.create', $project) }}"><x-ui.a>タスク追加</x-ui.a></a>
+            </div>
             <hr>
             <form action="{{ route('projects.show', $project) }}">
                 絞り込み
@@ -78,8 +80,6 @@
             @empty
                 条件に一致したタスクはありません。
             @endforelse
-            <hr>
-            <a href="{{ route('tasks.create', $project) }}"><x-ui.a>タスク追加</x-ui.a></a>
         </x-ui.panel>
     </x-ui.grid>
     <div class="flex justify-center my-3">

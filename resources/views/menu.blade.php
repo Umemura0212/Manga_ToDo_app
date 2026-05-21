@@ -1,7 +1,5 @@
 {{-- メインメニュー --}}
 <x-layout title="メインメニュー">
-    <x-ui.h1>menu</x-ui.h1>
-    <hr>
     <x-ui.grid>
         <x-ui.panel>
             <div class="flex justify-between content-baseline">
