@@ -33,11 +33,18 @@
                 <h2 class="text-3xl">メモ</h2>
                 <textarea name="memo" rows="6" placeholder="メモを記入">{{ $project->memo }}</textarea>
                 {{-- 更新 --}}
-                <x-ui.button type="submit">更新</x-ui.button>
+                <br>
+                <div class="flex gap-5 justify-center">
+                    <x-ui.button type="submit">更新</x-ui.button>
+                    <a href="{{ route('projects.confirm', $project) }}" class="block"><x-ui.a var="button">
+                            プロジェクトの削除</x-ui.a></a>
+                </div>
             </form>
             <hr>
-            <a href="{{ route('plots.index', $project) }}">プロット管理</a>
-            <a href="{{ route('characters.index', $project) }}">キャラ管理</a>
+            <div class="flex gap-5">
+                <a href="{{ route('plots.index', $project) }}"><x-ui.a>プロット管理</x-ui.a></a>
+                <a href="{{ route('characters.index', $project) }}"><x-ui.a>キャラ管理</x-ui.a></a>
+            </div>
         </x-ui.panel>
         <x-ui.panel>
             <x-ui.h2>関連タスク一覧</x-ui.h2>
@@ -70,11 +77,10 @@
                 条件に一致したタスクはありません。
             @endforelse
             <hr>
-            <a href="{{ route('tasks.create', $project) }}">タスク追加</a>
+            <a href="{{ route('tasks.create', $project) }}"><x-ui.a>タスク追加</x-ui.a></a>
         </x-ui.panel>
     </x-ui.grid>
-    <x-ui.a> <a href="{{ route('projects.confirm', $project) }}">プロジェクトの削除</a></x-ui.a>
-    <x-ui.a><a href="{{ route('menu.index') }}">戻る</a></x-ui.a>
-
-
+    <div class="flex justify-center my-3">
+        <a href="{{ route('menu.index') }}" class="block"><x-ui.a>戻る</x-ui.a></a>
+    </div>
 </x-layout>
