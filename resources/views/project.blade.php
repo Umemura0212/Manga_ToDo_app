@@ -20,18 +20,27 @@
                 </div>
                 <hr>
                 {{-- グラフ表示 --}}
-                <h2 class="text-3xl">進捗度グラフ（計：{{ $project->total }}）</h2>
-                <p>プロット</p>
-                <x-ui.input type="number" name="plot_progress" value="{{ $project->plot_progress }}"></x-ui.input>
-                <p>ネーム</p>
-                <x-ui.input type="number" name="name_progress" value="{{ $project->name_progress }}"></x-ui.input>
-                <p>下書き</p>
-                <x-ui.input type="number" name="draft_progress" value="{{ $project->draft_progress }}"></x-ui.input>
-                <p>線画</p>
-                <x-ui.input type="number" name="line_progress" value="{{ $project->line_progress }}"></x-ui.input>
-                <p>仕上げ</p>
-                <x-ui.input type="number" name="finishing_progress"
-                    value="{{ $project->finishing_progress }}"></x-ui.input>
+                <h2 class="text-3xl mt-5">進捗度グラフ（計：{{ $project->total }}）</h2>
+
+                {{-- ModelのstageBreakdown()が、画面表示用の配列を返す。 --}}
+                <div class="my-5">
+                    @foreach ($project->stageBreakdown() as $stage)
+                        <div class="grid gap-2 grid-cols-[75px_150px_minmax(0,1fr)] items-center max-w-4/5">
+                            <div class="text-slate-700">{{ $stage['label'] }}</div>
+                            <div class="flex items-center">
+                                <x-ui.input type="number" name="{{ $stage['column'] }}"
+                                    value="{{ $stage['progress'] }}" class=""></x-ui.input>%
+                            </div>
+                            <div>
+                                <div class="h-4 overflow-hidden rounded-full bg-slate-200">
+                                    <div class="h-full rounded-full bg-blue-300"
+                                        style="width: {{ $stage['progress'] }}%">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
                 {{-- プロジェクトメモ --}}
                 <hr>
                 <h2 class="text-3xl">メモ</h2>
