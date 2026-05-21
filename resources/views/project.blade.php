@@ -8,30 +8,30 @@
                 @csrf
                 @method('PUT')
                 <h2 class="text-3xl">プロジェクト名</h2>
-                <input type="text" name="name" value="{{ $project->name }}">
-                <input type="date" name="project_limit" value="{{ $project->project_limit }}">
+                <div class="flex m-2">
+                    <x-ui.input type="text" name="name" holder="プロジェクト名" add="required" value="{{ $project->name }}"
+                        class="text-xl"></x-ui.input>
+                    <x-ui.input type="date" name="project_limit" value="{{ $project->project_limit }}"
+                        class="w-50"></x-ui.input>
+                </div>
                 <hr>
                 {{-- グラフ表示 --}}
                 <h2 class="text-3xl">進捗度グラフ（計：{{ $project->total }}）</h2>
                 <p>プロット</p>
-                <input type="number" name="plot_progress" min="0" max="100"
-                    value="{{ $project->plot_progress }}">
+                <x-ui.input type="number" name="plot_progress" value="{{ $project->plot_progress }}"></x-ui.input>
                 <p>ネーム</p>
-                <input type="number" name="name_progress" min="0" max="100"
-                    value="{{ $project->name_progress }}">
+                <x-ui.input type="number" name="name_progress" value="{{ $project->name_progress }}"></x-ui.input>
                 <p>下書き</p>
-                <input type="number" name="draft_progress" min="0" max="100"
-                    value="{{ $project->draft_progress }}">
+                <x-ui.input type="number" name="draft_progress" value="{{ $project->draft_progress }}"></x-ui.input>
                 <p>線画</p>
-                <input type="number" name="line_progress" min="0" max="100"
-                    value="{{ $project->line_progress }}">
+                <x-ui.input type="number" name="line_progress" value="{{ $project->line_progress }}"></x-ui.input>
                 <p>仕上げ</p>
-                <input type="number" name="finishing_progress" min="0" max="100"
-                    value="{{ $project->finishing_progress }}"><br>
+                <x-ui.input type="number" name="finishing_progress"
+                    value="{{ $project->finishing_progress }}"></x-ui.input>
                 {{-- プロジェクトメモ --}}
                 <hr>
                 <h2 class="text-3xl">メモ</h2>
-                <textarea name="memo" rows="6" placeholder="メモを記入">{{ $project->memo }}</textarea>
+                <textarea name="memo" placeholder="メモを記入">{{ $project->memo }}</textarea>
                 {{-- 更新 --}}
                 <br>
                 <div class="flex gap-5 justify-center">
@@ -51,28 +51,30 @@
             <hr>
             <form action="{{ route('projects.show', $project) }}">
                 絞り込み
-                <select name="status">
+                <select name="status" class="border-1">
                     @foreach ($options as $val => $str)
                         <option value="{{ $val }}" @if ($status == $val) selected @endif>
                             {{ $str }}</option>
                     @endforeach
                 </select>
                 ソート順
-                <select name="sort">
+                <select name="sort" class="border-1">
                     <option value="asc">期限が近い順</option>
                     <option value="desc" @if ($sort == 'desc') selected @endif>期限が遠い順</option>
                 </select>
                 <x-ui.button type="submit">検索</x-ui.button>
             </form>
             @forelse ($tasks as $task)
-                @foreach ($options as $val => $str)
-                    @if ($val == $task->status)
-                        {{ $str }}
-                    @endif
-                @endforeach/
-                <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">{{ $task->title }}</a>
-                /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
-                <br>
+                <x-ui.card class="w-4/5">
+                    @foreach ($options as $val => $str)
+                        @if ($val == $task->status)
+                            {{ $str }}
+                        @endif
+                    @endforeach/
+                    <a
+                        href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">{{ $task->title }}</a>
+                    /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+                </x-ui.card>
             @empty
                 条件に一致したタスクはありません。
             @endforelse

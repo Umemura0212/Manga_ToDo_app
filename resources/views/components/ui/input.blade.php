@@ -6,7 +6,7 @@
     @endif
 
     <input type="{{ $type }}" value="{{ $value }}" placeholder="{{ $holder }}"
-        name="{{ $name }}" {{ $add }}
+        name="{{ $name }}" {{ $add }} @if ($type == 'number') min="0" max="100" @endif
         {{ $attributes->merge([
             'class' => 'max-w-4/5 rounded border px-3 py-2',
         ]) }}>
