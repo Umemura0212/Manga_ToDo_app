@@ -47,7 +47,7 @@ class PlotController extends Controller
     public function update(Request $request, Project $project,)
     {
         //プロジェクトテーブルの更新
-        $project->update(['story' => $request->string('story'), 'page' => $request->integer('page'),]);
+        $project->update(['story' => $request->string('story'), 'page' => $request->input('page'),]);
         // プロットテーブルの更新
         $plots = $request->input('plot');
         //$plotsは２次元配列　
