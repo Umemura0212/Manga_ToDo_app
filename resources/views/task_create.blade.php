@@ -7,8 +7,16 @@
         <hr>
         {{-- 以下タスク詳細フォーム --}}
         <form method="POST" action="{{ route('tasks.store', $project) }}">
-            <x-ui.input type="text" name="title" holder="タスク名を入力" len="20" add="required"></x-ui.input>
-            <x-ui.input type="date" name="task_limit"></x-ui.input>
+            <div class="flex my-3">
+                <div class="flex">
+                    <div class="text-xl self-center">タスク名：</div>
+                    <x-ui.input type="text" name="title" holder="タスク名を入力" len="20" add="required"></x-ui.input>
+                </div>
+                <div class="flex">
+                    <div class="text-xl self-center">期限：</div>
+                    <x-ui.input type="date" name="task_limit"></x-ui.input>
+                </div>
+            </div>
             <x-ui.textarea name="content" holder="詳細を入力" class="w-3/5"></x-ui.textarea>
             <br>
             <x-ui.button type="submit">追加</x-ui.button>
