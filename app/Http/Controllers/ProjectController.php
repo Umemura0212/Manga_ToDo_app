@@ -22,20 +22,24 @@ class ProjectController extends Controller
         $tasks = Task::query()
             ->where('project_id', '=', $project->id)
             ->when(
+                $status == 4,
+                fn(Builder $query) => $query->where('status', '!=', 2)
+            )
+            ->when(
                 $status != 4,
                 fn(Builder $query) => $query->where('status', '=', $status)
             )
-            ->orderByRaw('task_limit is null desc')
+            ->orderByRaw('task_limit is null asc')
             ->orderby('task_limit', $sort)
             ->orderby('status', 'asc')
             ->get();
         // 表示用
         $options = [
-            4 => 'すべて',
             0 => '未着手',
             1 => '進行中',
             2 => '完了',
             3 => '期限切れ',
+            4 => '未完了すべて',
         ];
         // リターン
         return view('project', [
