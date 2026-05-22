@@ -5,7 +5,7 @@
             <form method="POST" action="{{ route('projects.update', $project) }}">
                 @csrf
                 @method('PUT')
-                <h2 class="text-3xl">プロジェクト名</h2>
+                <h2 class="text-4xl mb-2">プロジェクト</h2>
                 <div class="flex justify-between mb-2">
                     <div class="flex">
                         <x-ui.input type="text" name="name" holder="プロジェクト名" add="required"
