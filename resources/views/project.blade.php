@@ -59,7 +59,6 @@
                 <x-ui.h2>関連タスク一覧</x-ui.h2>
                 <a href="{{ route('tasks.create', $project) }}"><x-ui.a>タスク追加</x-ui.a></a>
             </div>
-            <hr>
             <form action="{{ route('projects.show', $project) }}">
                 絞り込み
                 <select name="status" class="border-1">
@@ -75,16 +74,24 @@
                 </select>
                 <x-ui.button type="submit">検索</x-ui.button>
             </form>
+            <hr>
+            <div class="text-xl flex gap-10">
+                <div>ステータス </div>
+                |<div>タスク名 </div>|
+                <div>期限</div>
+            </div>
             @forelse ($tasks as $task)
                 <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">
-                    <x-ui.card class="w-4/5">
+                    <x-ui.card class="grid gap-7 grid-cols-[75px_150px_minmax(0,1fr)] items-center max-w-full">
                         @foreach ($options as $val => $str)
                             @if ($val == $task->status)
-                                {{ $str }}
+                                <div>
+                                    {{ $str }}
+                                </div>
                             @endif
-                        @endforeach/
-                        {{ $task->title }}
-                        /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+                        @endforeach
+                        <div class="font-medium underline">{{ $task->title }}</div>
+                        <div>{{ $task->task_limit == null ? '未設定' : $task->task_limit }}</div>
                     </x-ui.card>
                 </a>
             @empty
