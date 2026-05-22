@@ -51,7 +51,8 @@
             <hr>
             <form action="{{ route('projects.store') }}" method="POST">
                 <div class="text-2xl mb-2">プロジェクト追加</div>
-                <x-ui.input type="text" name="name" holder="新規プロジェクト名" add="required" class="w-4/5"></x-ui.input>
+                <x-ui.input type="text" name="name" holder="新規プロジェクト名" len="20" add="required"
+                    class="w-4/5"></x-ui.input>
                 <x-ui.button type="submit">追加</x-ui.button>
             </form>
         </x-ui.panel>
