@@ -13,7 +13,7 @@ class CharacterController extends Controller
     {
         $characters = Character::query()
             ->where('project_id', '=', $project->id)
-            ->orderby('is_archive', 'asc')
+            // ->orderby('is_archive', 'asc')
             ->get();
         return view('character', [
             'project' => $project,
