@@ -8,7 +8,7 @@
                 <x-ui.h2>プロット管理</x-ui.h2>
                 <div class="flex">
                     <div class="text-xl self-center">ストーリー概要：</div>
-                    <x-ui.input type="text" name="story" value="{{ $project->story }}"></x-ui.input>
+                    <x-ui.input type="text" name="story" value="{{ $project->story }}" class="w-120"></x-ui.input>
                 </div>
                 <div class="flex">
                     <div class="text-xl self-center">総ページ数：</div>
@@ -23,7 +23,7 @@
                     <x-ui.panel style="width: 20%">
                         <h3 class="text-2xl">プロット（{{ $val }}）</h3>
                         <hr>
-                        @foreach ($plots as $plot)
+                        @forelse ($plots as $plot)
                             @if ($plot->status == $key)
                                 <x-ui.card>
                                     <div class="flex">
@@ -41,7 +41,9 @@
                                         class="w-full">{{ $plot->details }}</x-ui.textarea>
                                 </x-ui.card>
                             @endif
-                        @endforeach
+                        @empty
+                            登録プロットはありません。
+                        @endforelse
                     </x-ui.panel>
                 @endforeach
             </div>

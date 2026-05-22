@@ -16,12 +16,21 @@ class ProjectTableSeeder extends Seeder
     {
         DB::table('projects')->insert([
             [
-                'name' => Str::random(10),
+                'name' => '削除用',
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
+        ]);
+        DB::table('projects')->insert([
             [
                 'name' => '夏コミ原稿',
+                'project_limit' => '2026-08-24',
+                'memo' => 'エルフェンノーツのマンガ描く。印刷所の締め切りは7/30',
+                'plot_progress' => 100,
+                'name_progress' => 25,
+                'total' => 15,
+                'story' => 'リテラの故郷で冒険する話',
+                'page' => 24,
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
