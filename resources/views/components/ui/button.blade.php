@@ -1,6 +1,6 @@
 @props([
     'type' => 'button',
-    'variant' => 'primary',
+    'var' => 'primary',
 ])
 
 @php
@@ -14,7 +14,7 @@
 @endphp
 
 <button type="{{ $type }}" {{ $attributes->merge([
-    'class' => $base . ' ' . $styles[$variant],
+    'class' => $base . ' ' . $styles[$var],
 ]) }}>
     {{ $slot }}
 </button>

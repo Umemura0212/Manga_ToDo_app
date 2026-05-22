@@ -49,4 +49,15 @@ class Project extends Model
             $project->characters()->delete();
         });
     }
+
+    public function stageBreakdown(): array
+    {
+        return [
+            ['label' => 'プロット', 'column' => 'plot_progress', 'progress' => (int) $this->plot_progress,],
+            ['label' => 'ネーム', 'column' => 'name_progress', 'progress' => (int) $this->name_progress,],
+            ['label' => '下書き', 'column' => 'draft_progress', 'progress' => (int) $this->draft_progress,],
+            ['label' => '線画', 'column' => 'line_progress', 'progress' => (int) $this->line_progress,],
+            ['label' => '仕上げ', 'column' => 'finishing_progress', 'progress' => (int) $this->finishing_progress,],
+        ];
+    }
 }

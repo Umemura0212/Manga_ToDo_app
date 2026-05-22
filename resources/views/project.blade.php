@@ -1,68 +1,97 @@
 <x-layout title="プロジェクト詳細">
-    <h1>プロジェクト詳細</h1>
-    <hr>
-    {{-- プロジェクトページの更新フォーム --}}
-    <form method="POST" action="{{ route('projects.update', $project) }}">
-        @csrf
-        @method('PUT')
-        <h2>プロジェクト名</h2>
-        <input type="text" name="name" value="{{ $project->name }}">
-        <input type="date" name="project_limit" value="{{ $project->project_limit }}">
-        {{-- グラフ表示 --}}
-        <h2>進捗度グラフ（計：{{ $project->total }}）</h2>
-        <p>プロット</p>
-        <input type="number" name="plot_progress" min="0" max="100" value="{{ $project->plot_progress }}">
-        <p>ネーム</p>
-        <input type="number" name="name_progress" min="0" max="100" value="{{ $project->name_progress }}">
-        <p>下書き</p>
-        <input type="number" name="draft_progress" min="0" max="100"
-            value="{{ $project->draft_progress }}">
-        <p>線画</p>
-        <input type="number" name="line_progress" min="0" max="100" value="{{ $project->line_progress }}">
-        <p>仕上げ</p>
-        <input type="number" name="finishing_progress" min="0" max="100"
-            value="{{ $project->finishing_progress }}"><br>
-        {{-- プロジェクトメモ --}}
-        <h2>メモ</h2>
-        <textarea name="memo" rows="6" placeholder="メモを記入">{{ $project->memo }}</textarea>
-        {{-- 更新 --}}
-        <input type="submit" value="更新">
-    </form>
-    <hr>
-    <a href="{{ route('plots.index', $project) }}">プロット管理</a>
-    <a href="{{ route('characters.index', $project) }}">キャラ管理</a>
-    <hr>
-    <h2>関連タスク一覧</h2>
-    <form action="{{ route('projects.show', $project) }}">
-        絞り込み
-        <select name="status">
-            @foreach ($options as $val => $str)
-                <option value="{{ $val }}" @if ($status == $val) selected @endif>
-                    {{ $str }}</option>
-            @endforeach
-        </select>
-        ソート順
-        <select name="sort">
-            <option value="asc">期限が近い順</option>
-            <option value="desc" @if ($sort == 'desc') selected @endif>期限が遠い順</option>
-        </select>
-        <input type="submit" value="検索">
-    </form>
-    @forelse ($tasks as $task)
-        @foreach ($options as $val => $str)
-            @if ($val == $task->status)
-                {{ $str }}
-            @endif
-        @endforeach/
-        <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">{{ $task->title }}</a>
-        /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
-        <br>
-    @empty
-        条件に一致したタスクはありません。
-    @endforelse
-    <hr>
-    <a href="{{ route('tasks.create', $project) }}">タスク追加</a>
-    <hr>
-    <a href="{{ route('projects.confirm', $project) }}">プロジェクトの削除</a>
-    <a href="{{ route('menu.index') }}">戻る</a>
+    <x-ui.grid>
+        <x-ui.panel>
+            {{-- プロジェクトページの更新フォーム --}}
+            <form method="POST" action="{{ route('projects.update', $project) }}">
+                @csrf
+                @method('PUT')
+                <h2 class="text-4xl mb-2">プロジェクト</h2>
+                <div class="flex justify-between mb-2">
+                    <div class="flex">
+                        <x-ui.input type="text" name="name" holder="プロジェクト名" add="required"
+                            value="{{ $project->name }}" class="text-xl"></x-ui.input>
+                        <x-ui.input type="date" name="project_limit" value="{{ $project->project_limit }}"
+                            class="w-50"></x-ui.input>
+                    </div>
+                    <div class="flex">
+                        <a href="{{ route('plots.index', $project) }}"><x-ui.a>プロット管理</x-ui.a></a>
+                        <a href="{{ route('characters.index', $project) }}"><x-ui.a>キャラ管理</x-ui.a></a>
+                    </div>
+                </div>
+                <hr>
+                {{-- グラフ表示 --}}
+                <h2 class="text-3xl mt-5">進捗度グラフ（計：{{ $project->total }}）</h2>
+
+                {{-- ModelのstageBreakdown()が、画面表示用の配列を返す。 --}}
+                <div class="my-5">
+                    @foreach ($project->stageBreakdown() as $stage)
+                        <div class="grid gap-2 grid-cols-[75px_150px_minmax(0,1fr)] items-center max-w-4/5">
+                            <div class="text-slate-700">{{ $stage['label'] }}</div>
+                            <div class="flex items-center">
+                                <x-ui.input type="number" name="{{ $stage['column'] }}"
+                                    value="{{ $stage['progress'] }}" class=""></x-ui.input>%
+                            </div>
+                            <div>
+                                <div class="h-4 overflow-hidden rounded-full bg-slate-200">
+                                    <div class="h-full rounded-full bg-blue-300"
+                                        style="width: {{ $stage['progress'] }}%">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                {{-- プロジェクトメモ --}}
+                <hr>
+                <h2 class="text-3xl">メモ</h2>
+                <x-ui.textarea name="memo" holder="メモを記入">{{ $project->memo }}</x-ui.textarea>
+                {{-- 更新 --}}
+                <br>
+                <div class="flex gap-5 justify-end">
+                    <x-ui.button type="submit">更新</x-ui.button>
+                    <a href="{{ route('projects.confirm', $project) }}" class="block"><x-ui.a var="button">
+                            プロジェクトの削除</x-ui.a></a>
+                </div>
+            </form>
+        </x-ui.panel>
+        <x-ui.panel>
+            <div class="flex justify-between">
+                <x-ui.h2>関連タスク一覧</x-ui.h2>
+                <a href="{{ route('tasks.create', $project) }}"><x-ui.a>タスク追加</x-ui.a></a>
+            </div>
+            <hr>
+            <form action="{{ route('projects.show', $project) }}">
+                絞り込み
+                <select name="status" class="border-1">
+                    @foreach ($options as $val => $str)
+                        <option value="{{ $val }}" @if ($status == $val) selected @endif>
+                            {{ $str }}</option>
+                    @endforeach
+                </select>
+                ソート順
+                <select name="sort" class="border-1">
+                    <option value="asc">期限が近い順</option>
+                    <option value="desc" @if ($sort == 'desc') selected @endif>期限が遠い順</option>
+                </select>
+                <x-ui.button type="submit">検索</x-ui.button>
+            </form>
+            @forelse ($tasks as $task)
+                <x-ui.card class="w-4/5">
+                    @foreach ($options as $val => $str)
+                        @if ($val == $task->status)
+                            {{ $str }}
+                        @endif
+                    @endforeach/
+                    <a
+                        href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">{{ $task->title }}</a>
+                    /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+                </x-ui.card>
+            @empty
+                条件に一致したタスクはありません。
+            @endforelse
+        </x-ui.panel>
+    </x-ui.grid>
+    <div class="flex justify-center my-3">
+        <a href="{{ route('menu.index') }}" class="block"><x-ui.a>戻る</x-ui.a></a>
+    </div>
 </x-layout>
