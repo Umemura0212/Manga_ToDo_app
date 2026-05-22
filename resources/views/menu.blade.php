@@ -42,9 +42,11 @@
                 class="px-4 py-2 text-center {{ $tab !== 'active' ? 'bg-slate-300 text-black font-normal' : 'text-slate-600' }}">完了</a>
             <hr class="mt-2">
             @forelse (($tab == 'active'? $actives : $fins) as $pro)
-                <x-ui.card class="w-4/5">
-                    <a href="{{ route('projects.show', $pro) }}" class="underline">{{ $pro->name }}</a><br>
-                </x-ui.card>
+                <a href="{{ route('projects.show', $pro) }}" class="underline">
+                    <x-ui.card class="w-4/5">
+                        {{ $pro->name }}
+                    </x-ui.card>
+                </a>
             @empty
                 プロジェクトはありません。
             @endforelse

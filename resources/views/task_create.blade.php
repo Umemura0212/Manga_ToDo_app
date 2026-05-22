@@ -1,18 +1,20 @@
 <x-layout title="タスク追加">
-    <h1>タスク追加</h1>
-    <hr>
-    <h2>プロジェクト名</h2>
-    {{ $project->name }}
-    <hr>
-    {{-- 以下タスク詳細フォーム --}}
-    <form method="POST" action="{{ route('tasks.store', $project) }}">
-        <input type="text" name="title" value="" placeholder="タスク名を入力" required>
-        <input type="date" name="task_limit" value="">
-        <br>
-        <textarea name="content" cols="30" rows="10" placeholder="詳細を入力"></textarea>
-        <br>
-        <input type="submit" value="追加">
-    </form>
-    <hr>
-    <a href="{{ route('projects.show', $project) }}">戻る</a>
+    <x-ui.panel>
+        <div class="flex gap-10">
+            <x-ui.h2>タスク追加</x-ui.h2>
+            <div class="text-xl self-center">プロジェクト名：{{ $project->name }}</div>
+        </div>
+        <hr>
+        {{-- 以下タスク詳細フォーム --}}
+        <form method="POST" action="{{ route('tasks.store', $project) }}">
+            <x-ui.input type="text" name="title" holder="タスク名を入力" len="20" add="required"></x-ui.input>
+            <x-ui.input type="date" name="task_limit"></x-ui.input>
+            <x-ui.textarea name="content" holder="詳細を入力" class="w-3/5"></x-ui.textarea>
+            <br>
+            <x-ui.button type="submit">追加</x-ui.button>
+        </form>
+    </x-ui.panel>
+    <div class="flex justify-center my-3">
+        <a href="{{ route('projects.show', $project) }}" class="block"><x-ui.a>戻る</x-ui.a></a>
+    </div>
 </x-layout>

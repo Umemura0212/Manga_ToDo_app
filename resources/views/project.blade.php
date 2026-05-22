@@ -44,7 +44,7 @@
                 {{-- プロジェクトメモ --}}
                 <hr>
                 <h2 class="text-3xl">メモ</h2>
-                <x-ui.textarea name="memo" holder="メモを記入">{{ $project->memo }}</x-ui.textarea>
+                <x-ui.textarea name="memo" holder="メモを記入" class="w-full">{{ $project->memo }}</x-ui.textarea>
                 {{-- 更新 --}}
                 <br>
                 <div class="flex gap-5 justify-end">
@@ -76,16 +76,17 @@
                 <x-ui.button type="submit">検索</x-ui.button>
             </form>
             @forelse ($tasks as $task)
-                <x-ui.card class="w-4/5">
-                    @foreach ($options as $val => $str)
-                        @if ($val == $task->status)
-                            {{ $str }}
-                        @endif
-                    @endforeach/
-                    <a
-                        href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">{{ $task->title }}</a>
-                    /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
-                </x-ui.card>
+                <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">
+                    <x-ui.card class="w-4/5">
+                        @foreach ($options as $val => $str)
+                            @if ($val == $task->status)
+                                {{ $str }}
+                            @endif
+                        @endforeach/
+                        {{ $task->title }}
+                        /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+                    </x-ui.card>
+                </a>
             @empty
                 条件に一致したタスクはありません。
             @endforelse
