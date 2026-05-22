@@ -1,31 +1,39 @@
 <x-layout title="キャラ管理">
-    <h1>キャラ管理</h1>
-    <hr>
-    <h2>キャラクター一覧</h2>
-    @foreach ($characters as $character)
-        <input type="checkbox" name="is_archive" value="{{ $character->id }}"
-            data-url="{{ route('characters.archive', ['project' => $project, 'character' => $character]) }}"
-            @checked($character->is_archive) />/
-
-        <a href="{{ route('characters.show', ['project' => $project, 'character' => $character]) }}">
-            {{ $character->name }}
-        </a>
-        <br>
-    @endforeach
-    <hr>
-    <h2>キャラ追加</h2>
-    <form action="{{ route('characters.store', $project) }}" method="POST" enctype='multipart/form-data'>
-        <input type="file" name="image">
-        <select name="gender">
-            <option value="boy">男</option>
-            <option value="girl">女</option>
-            <option value="other">その他</option>
-        </select>
-        <input type="text" name="name" placeholder="キャラクター名" required>
-        <input type="submit" value="追加">
-    </form>
-    <hr>
-    <a href="{{ route('projects.show', $project) }}">戻る</a>
+    <x-ui.panel>
+        <x-ui.h2>キャラクター一覧</x-ui.h2>
+        <hr>
+        @forelse ($characters as $character)
+            <div class="flex gap-5">
+                <input type="checkbox" name="is_archive" value="{{ $character->id }}"
+                    data-url="{{ route('characters.archive', ['project' => $project, 'character' => $character]) }}"
+                    @checked($character->is_archive) />
+                <a href="{{ route('characters.show', ['project' => $project, 'character' => $character]) }}">
+                    <x-ui.card>
+                        {{ $character->name }}
+                    </x-ui.card>
+                </a>
+            </div>
+        @empty
+            <p class="mt-5">キャラクターが登録されていません。</p>
+        @endforelse
+    </x-ui.panel>
+    <x-ui.panel>
+        <h2 class="text-2xl">キャラ追加</h2>
+        <hr>
+        <form action="{{ route('characters.store', $project) }}" method="POST" enctype='multipart/form-data'>
+            <input type="file" name="image" class="border rounded">
+            <select name="gender" class="border rounded">
+                <option value="boy">男</option>
+                <option value="girl">女</option>
+                <option value="other">その他</option>
+            </select>
+            <input type="text" name="name" placeholder="キャラクター名" required class="border rounded">
+            <x-ui.button type="submit">追加</x-ui.button>
+        </form>
+    </x-ui.panel>
+    <div class="flex justify-center my-3">
+        <a href="{{ route('projects.show', $project) }}" class="block"><x-ui.a>戻る</x-ui.a></a>
+    </div>
 </x-layout>
 
 <script>
