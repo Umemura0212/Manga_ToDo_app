@@ -75,14 +75,15 @@
                 <x-ui.button type="submit">検索</x-ui.button>
             </form>
             <hr>
-            <div class="text-xl flex gap-10">
+            <div class="text-xl flex gap-15 ml-3">
                 <div>ステータス </div>
                 |<div>タスク名 </div>|
                 <div>期限</div>
             </div>
             @forelse ($tasks as $task)
                 <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">
-                    <x-ui.card class="grid gap-7 grid-cols-[75px_150px_minmax(0,1fr)] items-center max-w-full">
+                    <x-ui.card task="{{ $task->status }}"
+                        class="grid gap-7 grid-cols-[75px_minmax(0,1fr)_150px] items-center max-w-full">
                         @foreach ($options as $val => $str)
                             @if ($val == $task->status)
                                 <div>
