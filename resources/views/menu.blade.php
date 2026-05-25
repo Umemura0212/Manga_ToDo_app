@@ -17,18 +17,37 @@
             <hr>
             <x-calendar.month :weeks="$weeks" :ym="$viewmon" :tasks="$mon_tasks" :projects="$actives->concat($fins)" />
 
-            <hr>
-            <x-ui.h2>期限の近いタスク</x-ui.h2>
+            <hr class="my-1">
+            <div class="m-4 text-3xl">期限の近いタスク</div>
+            <div class="flex gap-25 m-0 font-medium">
+                <div class="flex gap-5 m-0">
+                    <div>プロジェクト名 </div>
+                    |<div>タスク名 </div>|
+                </div>
+                <div>期限</div>
+            </div>
             @forelse ($tasks as $task)
                 @foreach ($actives->concat($fins) as $pro)
                     @if ($pro->id == $task->project_id)
-                        {{ $pro->name }}/
-                        <a href="{{ route('tasks.show', ['project' => $pro, 'task' => $task]) }}"
-                            class="underline">{{ $task->title }}</a>
-                        /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+                        <div class="grid gap-7 grid-cols-[75px_minmax(0,1fr)_150px] items-center max-w-2/5 m-0">
+                            {{ $pro->name }}
+                            @php
+                                $base = 'rounded text-white text-sm px-2 py-1 mt-1';
+
+                                $task_css = [
+                                    1 => 'bg-blue-300 hover:bg-blue-400',
+                                    2 => 'bg-emerald-300 hover:bg-emerald-400',
+                                    3 => 'bg-red-300 hover:bg-red-400',
+                                ];
+
+                                $css = $base . ' ' . $task_css[$task->status];
+                            @endphp
+                            <a href="{{ route('tasks.show', ['project' => $pro, 'task' => $task]) }}"
+                                class="{{ $css }}">{{ $task->title }}</a>
+                            {{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+                        </div>
                     @endif
                 @endforeach
-                <br>
             @empty
                 期限の近いタスクはありません。
             @endforelse
@@ -43,7 +62,7 @@
             <hr class="mt-2">
             @forelse (($tab == 'active'? $actives : $fins) as $pro)
                 <a href="{{ route('projects.show', $pro) }}" class="underline">
-                    <x-ui.card class="w-4/5">
+                    <x-ui.card class="w-full mb-2 font-medium">
                         {{ $pro->name }}
                     </x-ui.card>
                 </a>

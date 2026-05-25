@@ -4,17 +4,22 @@
             @csrf
             @method('PUT')
             {{-- プロジェクトテーブル --}}
-            <div class="flex gap-10">
-                <x-ui.h2>プロット管理</x-ui.h2>
-                <div class="flex">
-                    <div class="text-xl self-center">ストーリー概要：</div>
-                    <x-ui.input type="text" name="story" value="{{ $project->story }}" class="w-120"></x-ui.input>
+            <div class="flex justify-between">
+                <div class="flex gap-10">
+                    <x-ui.h2>プロット管理</x-ui.h2>
+
+                    <div class="flex">
+                        <div class="text-xl self-center">ストーリー概要：</div>
+                        <x-ui.input type="text" name="story" value="{{ $project->story }}"
+                            class="w-120"></x-ui.input>
+                    </div>
+                    <div class="flex">
+                        <div class="text-xl self-center">総ページ数：</div>
+                        <input type="number" name="page" min="1" step="1" value="{{ $project->page }}"
+                            class="border rounded">
+                    </div>
                 </div>
-                <div class="flex">
-                    <div class="text-xl self-center">総ページ数：</div>
-                    <input type="number" name="page" min="1" step="1" value="{{ $project->page }}"
-                        class="border rounded">
-                </div>
+                <x-ui.button type="submit">保存</x-ui.button>
             </div>
             <hr class="my-5">
             {{-- プロットテーブル --}}
@@ -51,7 +56,6 @@
                     @endif
                 @endforeach
             </div>
-            <x-ui.button type="submit">保存</x-ui.button>
         </form>
     </x-ui.panel>
     {{-- プロット追加 --}}

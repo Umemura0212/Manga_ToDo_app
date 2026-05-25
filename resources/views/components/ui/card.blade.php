@@ -6,7 +6,7 @@
     $base = 'rounded shadow p-4 mt-1 text-lg';
 
     $task_css = [
-        null => 'bg-white',
+        null => 'bg-white hover:bg-slate-200',
         0 => 'bg-white hover:bg-slate-200',
         1 => 'bg-blue-200 hover:bg-blue-300',
         2 => 'bg-emerald-200 hover:bg-emerald-300',
