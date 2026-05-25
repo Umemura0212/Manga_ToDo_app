@@ -91,7 +91,7 @@
                                 {{ $str }}
                             @endif
                         @endforeach
-                        <div class="font-medium underline">{{ $task->title }}</div>
+                        <div class="font-medium underline underline-offset-3">{{ $task->title }}</div>
                         <div>{{ $task->task_limit == null ? '未設定' : $task->task_limit }}</div>
                     </x-ui.card>
                 </a>

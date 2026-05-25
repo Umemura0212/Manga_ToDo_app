@@ -61,7 +61,7 @@
                 class="px-4 py-2 text-center {{ $tab !== 'active' ? 'bg-slate-300 text-black font-normal' : 'text-slate-600' }}">完了</a>
             <hr class="mt-2">
             @forelse (($tab == 'active'? $actives : $fins) as $pro)
-                <a href="{{ route('projects.show', $pro) }}" class="underline">
+                <a href="{{ route('projects.show', $pro) }}" class="underline underline-offset-3">
                     <x-ui.card class="w-full mb-2 font-mono tracking-wider">
                         {{ $pro->name }}
                     </x-ui.card>

@@ -14,13 +14,13 @@
                             holder="キャラ名"></x-ui.input>
                         <div class="text-xl self-center">性別：</div>
                         <select name="gender" class="border cursor-pointer border-gray-400 rounded">
-                            <option value="boy">男</option>
-                            <option value="girl"@if ($character->gender == 'girl') selected @endif>女</option>
-                            <option value="other"@if ($character->gender == 'other') selected @endif>その他</option>
+                            <option value="男">男</option>
+                            <option value="女" @if ($character->gender == '女') selected @endif>女</option>
+                            <option value="その他" @if ($character->gender == 'その他') selected @endif>その他</option>
                         </select>
                     </div>
                     <div class="flex gap-3 mb-5">
-                        <div class="text-xl self-center w-full">ステータスなど：
+                        <div class="text-xl self-center w-full">プロフィール：
                             <x-ui.textarea name="personality" holder="属性や性格を入力"
                                 class="w-full h-60">{{ $character->personality }}</x-ui.textarea>
                         </div>

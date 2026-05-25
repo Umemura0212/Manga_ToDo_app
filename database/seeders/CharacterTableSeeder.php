@@ -17,7 +17,7 @@ class CharacterTableSeeder extends Seeder
             [
                 'project_id' => 2,
                 'name' => '主人公A',
-                'gender' => 'boy',
+                'gender' => '男',
                 'personality' => '吟遊詩人　ナルシスト　27歳',
                 'purpose' => '歌が好き',
                 'image_path' => 'images/opera_singer_man.png ',
@@ -25,7 +25,7 @@ class CharacterTableSeeder extends Seeder
             [
                 'project_id' => 2,
                 'name' => 'ヒロインB',
-                'gender' => 'girl',
+                'gender' => '女',
                 'personality' => null,
                 'purpose' => null,
                 'image_path' => 'images/job_kantokukan_woman.png '
