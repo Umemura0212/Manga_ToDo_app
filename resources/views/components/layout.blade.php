@@ -33,7 +33,7 @@
 
         </div>
     </div>
-    <footer class="bg-gradient-to-l from-zinc-300 from-0% to-gray-500 to-100% px-6 py-5 mt-5">
+    <footer class="bg-gradient-to-l from-zinc-300 from-0% to-gray-500 to-100% px-6 py-5 mt-3">
         <p class="text-white text-center">{{ '@' . 'umemura' }} 2026</p>
     </footer>
 </body>

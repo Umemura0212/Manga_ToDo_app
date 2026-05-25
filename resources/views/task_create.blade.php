@@ -22,7 +22,7 @@
             <x-ui.button type="submit">追加</x-ui.button>
         </form>
     </x-ui.panel>
-    <div class="flex justify-center my-3">
+    <div class="flex justify-center mt-3">
         <a href="{{ route('projects.show', $project) }}" class="block"><x-ui.a>戻る</x-ui.a></a>
     </div>
 </x-layout>

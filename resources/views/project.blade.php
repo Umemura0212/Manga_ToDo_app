@@ -43,8 +43,8 @@
                 </div>
                 {{-- プロジェクトメモ --}}
                 <hr>
-                <h2 class="text-3xl">メモ</h2>
-                <x-ui.textarea name="memo" holder="メモを記入" class="w-full">{{ $project->memo }}</x-ui.textarea>
+                <h2 class="text-3xl my-2">メモ</h2>
+                <x-ui.textarea name="memo" holder="メモを記入" class="w-full h-30">{{ $project->memo }}</x-ui.textarea>
                 {{-- 更新 --}}
                 <br>
                 <div class="flex gap-5 justify-end">
@@ -100,7 +100,7 @@
             @endforelse
         </x-ui.panel>
     </x-ui.grid>
-    <div class="flex justify-center my-3">
+    <div class="flex justify-center mt-3">
         <a href="{{ route('menu.index') }}" class="block"><x-ui.a>戻る</x-ui.a></a>
     </div>
 </x-layout>

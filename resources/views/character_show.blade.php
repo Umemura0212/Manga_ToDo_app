@@ -31,7 +31,7 @@
                     var="button">削除</x-ui.a>
         </div>
     </x-ui.panel>
-    <div class="flex justify-center my-3">
+    <div class="flex justify-center mt-3">
         <a href="{{ route('characters.index', $project) }}" class="block"><x-ui.a>戻る</x-ui.a></a>
     </div>
 </x-layout>
