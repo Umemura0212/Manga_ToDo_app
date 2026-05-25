@@ -30,6 +30,14 @@ class CharacterTableSeeder extends Seeder
                 'purpose' => null,
                 'image_path' => 'images/job_kantokukan_woman.png '
             ],
+            [
+                'project_id' => 2,
+                'name' => '敵１',
+                'gender' => 'その他',
+                'personality' => null,
+                'purpose' => null,
+                'image_path' => null,
+            ],
         ]);
     }
 }

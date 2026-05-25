@@ -11,11 +11,11 @@
         1 => 'bg-blue-200 hover:bg-blue-300',
         2 => 'bg-emerald-200 hover:bg-emerald-300',
         3 => 'bg-red-200 hover:bg-red-300',
-        true => 'bg-stone-200 hover:bg-stone-300 text-slate-500 line-through',
+        'true' => 'bg-stone-200 hover:bg-stone-300 text-slate-500 line-through',
     ];
 
     if ($archive) {
-        $task = true;
+        $task = 'true';
     }
 @endphp
 <div {{ $attributes->merge([

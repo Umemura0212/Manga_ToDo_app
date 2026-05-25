@@ -34,8 +34,12 @@
                             @checked($character->is_archive)>アーカイブする</label>
                 </div>
                 <div class="mr-10 w-2/5 h-3/4">
-                    <img src="{{ asset("storage/$character->image_path") }}" alt="キャラ画像"
-                        class="border border-gray-400 object-contain max-h-[60vh]">
+                    @if ($character->image_path !== null)
+                        <img src="{{ asset("storage/$character->image_path") }}" alt="キャラ画像"
+                            class="border border-gray-400 object-contain max-h-[60vh]">
+                    @else
+                        画像は登録されていません。<br>
+                    @endif
                     <input type="file" name="image" class="file:border file:rounded file:bg-gray-100 file:px-2">
                 </div>
             </div>
