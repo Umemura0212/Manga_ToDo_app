@@ -86,9 +86,7 @@
                         class="grid gap-7 grid-cols-[75px_minmax(0,1fr)_150px] items-center max-w-full">
                         @foreach ($options as $val => $str)
                             @if ($val == $task->status)
-                                <div>
-                                    {{ $str }}
-                                </div>
+                                {{ $str }}
                             @endif
                         @endforeach
                         <div class="font-medium underline">{{ $task->title }}</div>
