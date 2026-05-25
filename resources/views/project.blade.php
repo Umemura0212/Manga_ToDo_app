@@ -67,14 +67,16 @@
                             {{ $str }}</option>
                     @endforeach
                 </select>
-                ソート順
-                <select name="sort" class="border-1">
-                    <option value="asc">期限が近い順</option>
-                    <option value="desc" @if ($sort == 'desc') selected @endif>期限が遠い順</option>
-                </select>
+                <span class="m-2">
+                    ソート順
+                    <select name="sort" class="border-1">
+                        <option value="asc">期限が近い順</option>
+                        <option value="desc" @if ($sort == 'desc') selected @endif>期限が遠い順</option>
+                    </select>
+                </span>
                 <x-ui.button type="submit">検索</x-ui.button>
             </form>
-            <hr>
+            <hr class="my-2">
             <div class="text-xl flex gap-15 ml-3">
                 <div>ステータス </div>
                 |<div>タスク名 </div>|
