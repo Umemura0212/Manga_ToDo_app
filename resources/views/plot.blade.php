@@ -20,14 +20,15 @@
             {{-- プロットテーブル --}}
             <div class="flex justify-between">
                 @foreach ($status as $key => $val)
-                    <x-ui.panel style="width: 20%">
+                    <x-ui.panel plots="{{ $key }}" style="width: 19%">
                         <h3 class="text-2xl">プロット（{{ $val }}）</h3>
                         <hr>
                         @forelse ($plots as $plot)
                             @if ($plot->status == $key)
                                 <x-ui.card>
                                     <div class="flex">
-                                        <select name="plot[{{ $plot->id }}][status]" class="border rounded">
+                                        <select name="plot[{{ $plot->id }}][status]"
+                                            class="border rounded cursor-pointer">
                                             @foreach ($status as $num => $str)
                                                 <option value="{{ $num }}"
                                                     @if ($num == $plot->status) selected @endif>
@@ -45,6 +46,9 @@
                             登録プロットはありません。
                         @endforelse
                     </x-ui.panel>
+                    @if ($key !== 4 && $key !== 3)
+                        <div class="text-2xl font-black self-center text-slate-400"> ➡ </div>
+                    @endif
                 @endforeach
             </div>
             <x-ui.button type="submit">保存</x-ui.button>
