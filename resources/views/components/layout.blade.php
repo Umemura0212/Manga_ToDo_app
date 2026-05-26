@@ -20,7 +20,7 @@
         </header>
         <div class="m-auto min-h-auto max-w-auto px-10">
             @if (session('success'))
-                <div class="msg text-xl mb-3 px-4 py-1 rounded bg-stone-200 w-fit text-slate-700">
+                <div class="msg text-xl mb-3 px-4 py-1 rounded bg-teal-200 w-fit text-slate-700">
                     {{ session('success') }}
                 </div>
             @endif
@@ -45,5 +45,5 @@
                 msg.remove();
             }, 500);
         }
-    }, 1000);
+    }, 2000);
 </script>
