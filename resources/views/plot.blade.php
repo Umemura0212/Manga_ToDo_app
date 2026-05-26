@@ -23,13 +23,16 @@
             </div>
             {{-- プロットテーブル --}}
             <div class="flex justify-between">
+                {{-- 起承転結パネル --}}
                 @foreach ($status as $key => $val)
                     <x-ui.panel plots="{{ $key }}" style="width: 19%">
                         <h3 class="text-2xl">【{{ $val }}】</h3>
+                        {{-- 各プロット --}}
                         @forelse ($plots as $plot)
                             @if ($plot->status == $key)
                                 <x-ui.card class="my-2 hover:bg-white">
                                     <div class="flex max-w-fit">
+                                        {{-- 起承転結ステータス --}}
                                         <select name="plot[{{ $plot->id }}][status]"
                                             class="border cursor-pointer border-gray-400 text-slate-600">
                                             @foreach ($status as $num => $str)
@@ -38,6 +41,7 @@
                                                     {{ $str }}</option>
                                             @endforeach
                                         </select>
+                                        {{-- プロット見出し --}}
                                         <x-ui.input type="text" name="plot[{{ $plot->id }}][title]"
                                             value="{{ $plot->title }}" add="required" class="font-mono"></x-ui.input>
                                         {{-- 削除ボタン --}}
@@ -50,6 +54,7 @@
                                             </a>
                                         @endif
                                     </div>
+                                    {{-- プロット詳細 --}}
                                     <x-ui.textarea name="plot[{{ $plot->id }}][details]" holder="詳細"
                                         class="w-full">{{ $plot->details }}</x-ui.textarea>
                                 </x-ui.card>
