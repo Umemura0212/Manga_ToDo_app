@@ -67,7 +67,7 @@ class ProjectController extends Controller
             $total += $project->$column * $val;
         }
         $project->update(['total' => floor($total)]);
-        return redirect()->route('projects.show', $project);
+        return redirect()->route('projects.show', $project)->with('success', 'プロジェクトを更新しました。');
     }
     // プロジェクト追加
     public function store(Request $request)
@@ -85,7 +85,7 @@ class ProjectController extends Controller
             'story' => '',
             'page' => null,
         ]);
-        return redirect()->route('projects.show', $project);
+        return redirect()->route('menu.index')->with('success', 'プロジェクトを追加しました。');
     }
 
     //プロジェクト削除確認へ
@@ -109,6 +109,6 @@ class ProjectController extends Controller
     {
         // dump($character->name);
         $project->delete();
-        return redirect()->route('menu.index');
+        return redirect()->route('menu.index')->with('success', 'プロジェクトを削除しました。');
     }
 }

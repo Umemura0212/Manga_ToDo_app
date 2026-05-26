@@ -37,7 +37,7 @@ class CharacterController extends Controller
             'gender' => $request->string('gender'),
             'image_path' => $image_path,
         ]);
-        return redirect()->route('characters.index', $project);
+        return redirect()->route('characters.index', $project)->with('success', 'キャラクターを追加しました。');
     }
 
     //キャラ詳細へ
@@ -62,7 +62,7 @@ class CharacterController extends Controller
             'personality' => $request->string('personality'),
             'is_archive' => $request->input('is_archive') == 1,
         ]);
-        return redirect()->route('characters.show', ['project' => $project, 'character' => $character,]);
+        return redirect()->route('characters.show', ['project' => $project, 'character' => $character,])->with('success', 'キャラクターを更新しました。');
     }
 
     // キャラ削除確認
@@ -88,7 +88,7 @@ class CharacterController extends Controller
     {
         // dump($character->name);
         $character->delete();
-        return redirect()->route('characters.index', $project);
+        return redirect()->route('characters.index', $project)->with('success', 'キャラクターを削除しました。');
     }
 
     public function archive(Request $request, Project $project, Character $character)

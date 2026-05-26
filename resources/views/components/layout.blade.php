@@ -20,17 +20,13 @@
         </header>
         <div class="m-auto min-h-auto max-w-auto px-10">
             @if (session('success'))
-                {{ $success }}
+                <div class="msg text-xl mb-3 px-4 py-1 rounded bg-stone-200 w-fit text-slate-700">
+                    {{ session('success') }}
+                </div>
             @endif
             <main>
                 {{ $slot }}
             </main>
-            @if (session('status'))
-                <div>
-                    {{ session('status') }}
-                </div>
-            @endif
-
         </div>
     </div>
     <footer class="bg-gradient-to-l from-zinc-300 from-0% to-gray-500 to-100% px-6 py-5 mt-3">
@@ -39,3 +35,15 @@
 </body>
 
 </html>
+<script>
+    setTimeout(() => {
+        const msg = document.querySelector('.msg');
+        if (msg) {
+            msg.style.opacity = '0';
+            msg.style.transition = 'opacity 0.5s';
+            setTimeout(() => {
+                msg.remove();
+            }, 500);
+        }
+    }, 1000);
+</script>

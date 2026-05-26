@@ -39,7 +39,7 @@ class TaskController extends Controller
             $task->update(['status' => 3,]);
         }
 
-        return redirect()->route('tasks.show', ['project' => $project, 'task' => $task,]);
+        return redirect()->route('tasks.show', ['project' => $project, 'task' => $task,])->with('success', 'タスクを更新しました。');
     }
     // タスク追加ページへ
     public function create(Request $request, Project $project)
@@ -55,7 +55,7 @@ class TaskController extends Controller
             'task_limit' => $request->date('task_limit'),
             'content' => $request->string('content'),
         ]);
-        return redirect()->route('projects.show', $project);
+        return redirect()->route('projects.show', $project)->with('success', 'タスクを追加しました。');
     }
     //タスク削除確認へ
     public function confirm(Request $request, Project $project, Task $task)
@@ -78,6 +78,6 @@ class TaskController extends Controller
     {
         // dump($character->name);
         $task->delete();
-        return redirect()->route('projects.show', $project);
+        return redirect()->route('projects.show', $project)->with('success', 'タスクを削除しました。');
     }
 }
