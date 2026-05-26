@@ -39,7 +39,6 @@
                         var="button">削除</x-ui.a></a>
             </div>
         </form>
-        <hr>
     </x-ui.panel>
     {{-- 戻るはメニューとプロジェクト詳細で分岐したい --}}
     <div class="flex justify-center mt-3">
