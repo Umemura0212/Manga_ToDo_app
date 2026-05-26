@@ -32,15 +32,16 @@
                         <div class="grid gap-7 grid-cols-[75px_minmax(0,1fr)_150px] items-center max-w-2/5 m-0">
                             {{ $pro->name }}
                             @php
-                                $base = 'rounded text-white text-sm px-2 py-1 mt-1';
+                                $base = 'rounded text-sm px-2 py-1 mt-1 ';
 
                                 $task_css = [
-                                    1 => 'bg-blue-300 hover:bg-blue-400',
-                                    2 => 'bg-emerald-300 hover:bg-emerald-400',
-                                    3 => 'bg-red-300 hover:bg-red-400',
+                                    0 => 'bg-stone-100 hover:bg-stone-300 text-stone-600 border border-stone-400',
+                                    1 => 'bg-blue-300 hover:bg-blue-400 text-white',
+                                    2 => 'bg-emerald-300 hover:bg-emerald-400 text-white',
+                                    3 => 'bg-red-300 hover:bg-red-400 text-white',
                                 ];
 
-                                $css = $base . ' ' . $task_css[$task->status];
+                                $css = $base . $task_css[$task->status];
                             @endphp
                             <a href="{{ route('tasks.show', ['project' => $pro, 'task' => $task]) }}"
                                 class="{{ $css }}">{{ $task->title }}</a>
