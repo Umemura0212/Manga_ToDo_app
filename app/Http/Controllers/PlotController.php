@@ -40,7 +40,7 @@ class PlotController extends Controller
             'status' => $request->integer('status'),
             'details' => $request->string('datails'),
         ]);
-        return redirect()->route('plots.index', $project);
+        return redirect()->route('plots.index', $project)->with('success', 'プロットを追加しました。');
     }
 
     // プロット画面の一括更新
@@ -91,6 +91,6 @@ class PlotController extends Controller
                 ]);
             }
         }
-        return redirect()->route('plots.index', $project);
+        return redirect()->route('plots.index', $project)->with('success', '作品情報を更新しました。');
     }
 }
