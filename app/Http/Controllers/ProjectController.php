@@ -41,6 +41,8 @@ class ProjectController extends Controller
             3 => '期限切れ',
             4 => '未完了すべて',
         ];
+
+        $request->session()->forget('backURL');
         // リターン
         return view('project', [
             'project' => $project,

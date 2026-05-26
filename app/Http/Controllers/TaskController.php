@@ -14,9 +14,15 @@ class TaskController extends Controller
     {
         $back = url()->previous();
         // var_dump($back);
-        if ($back != "http://localhost/") {
+        if (strpos($back, 'http://localhost/?') === false && $back !== "http://localhost/") {
             $back = "http://localhost/projects/$project->id";
         }
+        // if (strpos($back, 'http://localhost/?') !== false || $back === "http://localhost/") {
+        //     $back = $request->session()->get('backURL');
+        //     $request->session()->put('backURL', $back);
+        // } else {
+        //     $back = "http://localhost/projects/$project->id";
+        // }
         $status = [
             0 => '未着手',
             1 => '進行中',
