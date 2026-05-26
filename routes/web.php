@@ -32,6 +32,10 @@ Route::get('/projects/{project}/plots', [PlotController::class, 'index'])->name(
 Route::post('/projects/{project}/plots', [PlotController::class, 'store'])->name('plots.store');
 // プロットページ更新
 Route::put('/projects/{project}/plots', [PlotController::class, 'update'])->name('plots.update');
+// プロット削除確認へ
+Route::get('/projects/{project}/plots/{plot}/delete', [PlotController::class, 'confirm'])->name('plots.confirm');
+// プロット削除
+Route::delete('/projects/{project}/plots/{plot}', [PlotController::class, 'delete'])->name('plots.delete');
 
 // キャラ管理へ
 Route::get('/projects/{project}/characters', [CharacterController::class, 'index'])->name('characters.index');

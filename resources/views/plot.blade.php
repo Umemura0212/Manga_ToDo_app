@@ -29,7 +29,7 @@
                         @forelse ($plots as $plot)
                             @if ($plot->status == $key)
                                 <x-ui.card class="my-2 hover:bg-white">
-                                    <div class="flex">
+                                    <div class="flex max-w-fit">
                                         <select name="plot[{{ $plot->id }}][status]"
                                             class="border cursor-pointer border-gray-400 text-slate-600">
                                             @foreach ($status as $num => $str)
@@ -40,6 +40,15 @@
                                         </select>
                                         <x-ui.input type="text" name="plot[{{ $plot->id }}][title]"
                                             value="{{ $plot->title }}" add="required" class="font-mono"></x-ui.input>
+                                        {{-- 削除ボタン --}}
+                                        @if ($key === 4)
+                                            <a
+                                                href="{{ route('plots.confirm', ['project' => $project, 'plot' => $plot]) }}">
+                                                <div
+                                                    class="py-1 text-center rounded cursor-pointer border-2 bg-red-200/50 text-red-800 hover:bg-red-800/50 hover:text-white px-3 font-medium -translate-y-8 -translate-x-8 scale-75 text-4xl">
+                                                    ×</div>
+                                            </a>
+                                        @endif
                                     </div>
                                     <x-ui.textarea name="plot[{{ $plot->id }}][details]" holder="詳細"
                                         class="w-full">{{ $plot->details }}</x-ui.textarea>

@@ -93,4 +93,29 @@ class PlotController extends Controller
         }
         return redirect()->route('plots.index', $project)->with('success', '作品情報を更新しました。');
     }
+
+    // 削除確認
+    public function confirm(Request $request, Project $project, Plot $plot)
+    {
+        $kinds = 'プロット';
+        $del_name = $plot->title;
+        $yes = route('plots.delete', ['project' => $project, 'plot' => $plot,]);
+        $no = route('plots.index', ['project' => $project,]);
+
+        return view('delete_confirm', [
+            'project' => $project,
+            'plot' => $plot,
+            'kinds' => $kinds,
+            'del_name' => $del_name,
+            'yes' => $yes,
+            'no' => $no,
+        ]);
+    }
+
+    // 削除
+    public function delete(Request $request, Project $project, Plot $plot)
+    {
+        $plot->delete();
+        return redirect()->route('plots.index', $project)->with('success', 'プロットを削除しました。');
+    }
 }
