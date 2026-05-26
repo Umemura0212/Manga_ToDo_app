@@ -43,8 +43,8 @@
                 </div>
                 {{-- プロジェクトメモ --}}
                 <hr>
-                <h2 class="text-3xl">メモ</h2>
-                <x-ui.textarea name="memo" holder="メモを記入" class="w-full">{{ $project->memo }}</x-ui.textarea>
+                <h2 class="text-3xl my-2">メモ</h2>
+                <x-ui.textarea name="memo" holder="メモを記入" class="w-full h-30">{{ $project->memo }}</x-ui.textarea>
                 {{-- 更新 --}}
                 <br>
                 <div class="flex gap-5 justify-end">
@@ -59,7 +59,6 @@
                 <x-ui.h2>関連タスク一覧</x-ui.h2>
                 <a href="{{ route('tasks.create', $project) }}"><x-ui.a>タスク追加</x-ui.a></a>
             </div>
-            <hr>
             <form action="{{ route('projects.show', $project) }}">
                 絞り込み
                 <select name="status" class="border-1">
@@ -68,23 +67,32 @@
                             {{ $str }}</option>
                     @endforeach
                 </select>
-                ソート順
-                <select name="sort" class="border-1">
-                    <option value="asc">期限が近い順</option>
-                    <option value="desc" @if ($sort == 'desc') selected @endif>期限が遠い順</option>
-                </select>
+                <span class="m-2">
+                    ソート順
+                    <select name="sort" class="border-1">
+                        <option value="asc">期限が近い順</option>
+                        <option value="desc" @if ($sort == 'desc') selected @endif>期限が遠い順</option>
+                    </select>
+                </span>
                 <x-ui.button type="submit">検索</x-ui.button>
             </form>
+            <hr class="my-2">
+            <div class="text-xl flex gap-15 ml-3">
+                <div>ステータス </div>
+                |<div>タスク名 </div>|
+                <div>期限</div>
+            </div>
             @forelse ($tasks as $task)
                 <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">
-                    <x-ui.card class="w-4/5">
+                    <x-ui.card task="{{ $task->status }}"
+                        class="grid gap-7 grid-cols-[75px_minmax(0,1fr)_150px] items-center max-w-full">
                         @foreach ($options as $val => $str)
                             @if ($val == $task->status)
                                 {{ $str }}
                             @endif
-                        @endforeach/
-                        {{ $task->title }}
-                        /{{ $task->task_limit == null ? '未設定' : $task->task_limit }}
+                        @endforeach
+                        <div class="font-medium underline underline-offset-3">{{ $task->title }}</div>
+                        <div>{{ $task->task_limit == null ? '未設定' : $task->task_limit }}</div>
                     </x-ui.card>
                 </a>
             @empty
@@ -92,7 +100,7 @@
             @endforelse
         </x-ui.panel>
     </x-ui.grid>
-    <div class="flex justify-center my-3">
+    <div class="flex justify-center mt-3">
         <a href="{{ route('menu.index') }}" class="block"><x-ui.a>戻る</x-ui.a></a>
     </div>
 </x-layout>

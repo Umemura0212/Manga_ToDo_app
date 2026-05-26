@@ -1,4 +1,4 @@
-<div class="grid grid-cols-7 text-center font-bold">
+<div class="grid grid-cols-7 text-center font-bold my-2">
     <div>日</div>
     <div>月</div>
     <div>火</div>

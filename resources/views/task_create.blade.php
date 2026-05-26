@@ -17,12 +17,12 @@
                     <x-ui.input type="date" name="task_limit"></x-ui.input>
                 </div>
             </div>
-            <x-ui.textarea name="content" holder="詳細を入力" class="w-3/5"></x-ui.textarea>
+            <x-ui.textarea name="content" holder="詳細を入力" class="w-3/5 my-2 h-40"></x-ui.textarea>
             <br>
             <x-ui.button type="submit">追加</x-ui.button>
         </form>
     </x-ui.panel>
-    <div class="flex justify-center my-3">
+    <div class="flex justify-center mt-3">
         <a href="{{ route('projects.show', $project) }}" class="block"><x-ui.a>戻る</x-ui.a></a>
     </div>
 </x-layout>

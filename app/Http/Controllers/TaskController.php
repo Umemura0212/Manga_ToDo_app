@@ -12,6 +12,8 @@ class TaskController extends Controller
     // タスク詳細
     public function show(Request $request, Project $project, Task $task)
     {
+        $back = url()->previous();
+
         $status = [
             0 => '未着手',
             1 => '進行中',
@@ -24,6 +26,7 @@ class TaskController extends Controller
             'task' => $task,
             'status' => $status,
             'is_over' => $is_over,
+            'back' => $back,
         ]);
     }
     // タスク更新

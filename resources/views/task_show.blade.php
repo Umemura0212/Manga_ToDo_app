@@ -32,7 +32,7 @@
                     </select>
                 </div>
             </div>
-            <x-ui.textarea name="content" holder="タスク詳細" class="w-3/5">{{ $task->content }}</x-ui.textarea>
+            <x-ui.textarea name="content" holder="タスク詳細" class="w-3/5 my-3 h-40">{{ $task->content }}</x-ui.textarea>
             <br>
             <div class="flex gap-5"> <x-ui.button type="submit">更新</x-ui.button>
                 <a href="{{ route('tasks.confirm', ['project' => $project, 'task' => $task]) }}" class="block"><x-ui.a
@@ -42,7 +42,8 @@
         <hr>
     </x-ui.panel>
     {{-- 戻るはメニューとプロジェクト詳細で分岐したい --}}
-    <div class="flex justify-center my-3">
-        <a href="{{ route('projects.show', $project) }}" class="block"><x-ui.a>戻る</x-ui.a></a>
+    <div class="flex justify-center mt-3">
+
+        <a href="{{ $back }}" class="block"><x-ui.a>戻る</x-ui.a></a>
     </div>
 </x-layout>
