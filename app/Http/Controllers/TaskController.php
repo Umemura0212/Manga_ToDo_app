@@ -13,7 +13,10 @@ class TaskController extends Controller
     public function show(Request $request, Project $project, Task $task)
     {
         $back = url()->previous();
-
+        // var_dump($back);
+        if ($back != "http://localhost/") {
+            $back = "http://localhost/projects/$project->id";
+        }
         $status = [
             0 => '未着手',
             1 => '進行中',
