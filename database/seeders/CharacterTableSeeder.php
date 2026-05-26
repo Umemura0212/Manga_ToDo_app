@@ -32,7 +32,7 @@ class CharacterTableSeeder extends Seeder
             ],
             [
                 'project_id' => 2,
-                'name' => '敵１',
+                'name' => '敵C',
                 'gender' => 'その他',
                 'personality' => null,
                 'purpose' => null,

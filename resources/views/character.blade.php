@@ -20,7 +20,7 @@
                 <a href="{{ route('characters.show', ['project' => $project, 'character' => $character]) }}"
                     class="w-3/5 block">
                     <x-ui.card archive="{{ $character->is_archive }}"
-                        class="grid gap-7 grid-cols-[150px_75px_minmax(0,1fr)] items-center max-w-full m-0">
+                        class="grid gap-7 grid-cols-[200px_75px_minmax(0,1fr)] items-center max-w-full m-0">
                         {{-- 名前 --}}
                         <span class="ml-9 text-xl underline underline-offset-3">{{ $character->name }}</span>
                         @php
@@ -34,7 +34,7 @@
                         {{-- 性別 --}}
                         <span class="{{ $css }}">{{ $character->gender }}</span>
                         {{-- プロフィール --}}
-                        @if ($character->personality !== null)
+                        @if ($character->personality != null)
                             <span class="bg-slate-100 p-3 rounded"> {{ $character->personality }}</span>
                         @else
                             <span class="text-slate-400 bg-slate-100 p-3 rounded">未設定</span>

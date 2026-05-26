@@ -17,6 +17,12 @@ class ProjectTableSeeder extends Seeder
         DB::table('projects')->insert([
             [
                 'name' => '削除用',
+                'plot_progress' => 100,
+                'name_progress' => 100,
+                'draft_progress' => 100,
+                'line_progress' => 100,
+                'finishing_progress' => 10,
+                'total' => 82,
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
