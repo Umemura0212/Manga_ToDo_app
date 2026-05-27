@@ -56,7 +56,8 @@
                 <option value="女">女</option>
                 <option value="その他">その他</option>
             </select>
-            <input type="text" name="name" placeholder="キャラクター名" required class="border px-2 py-2 w-1/5 mr-5">
+            <input type="text" name="name" len="30" placeholder="キャラクター名" required
+                class="border px-2 py-2 w-1/5 mr-5">
             <input type="file" name="image"
                 class="file:border file:rounded file:bg-gray-100 file:px-3 file:py-2 file:cursor-pointer">
             <x-ui.button type="submit">追加</x-ui.button>

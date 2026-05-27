@@ -10,7 +10,7 @@
 
                     <div class="flex">
                         <div class="text-xl self-center">ストーリー概要：</div>
-                        <x-ui.input type="text" name="story" value="{{ $project->story }}"
+                        <x-ui.input type="text" name="story" len="50" value="{{ $project->story }}"
                             class="w-120 font-mono"></x-ui.input>
                     </div>
                     <div class="flex">
@@ -43,7 +43,8 @@
                                         </select>
                                         {{-- プロット見出し --}}
                                         <x-ui.input type="text" name="plot[{{ $plot->id }}][title]"
-                                            value="{{ $plot->title }}" add="required" class="font-mono"></x-ui.input>
+                                            value="{{ $plot->title }}" add="required" class="font-mono"
+                                            len="30"></x-ui.input>
                                         {{-- 削除ボタン --}}
                                         @if ($key === 4)
                                             <a
@@ -79,7 +80,7 @@
                     <option value="{{ $num }}">{{ $str }}</option>
                 @endforeach
             </select>
-            <input type="text" name="title" placeholder="プロットの概要を入力" required
+            <input type="text" name="title" placeholder="プロットの概要を入力" required len="30"
                 class="border w-1/5 h-10 p-2 border-gray-600">
             <x-ui.textarea name="datails" holder="プロットの詳細（任意）"
                 class="w-1/3 h-10 p-2 border-gray-600 mx-1"></x-ui.textarea>

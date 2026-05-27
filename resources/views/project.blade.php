@@ -9,7 +9,7 @@
                 <div class="flex justify-between mb-2">
                     <div class="flex">
                         <x-ui.input type="text" name="name" holder="プロジェクト名" add="required"
-                            value="{{ $project->name }}" class="text-2xl"></x-ui.input>
+                            value="{{ $project->name }}" len="20" class="text-2xl"></x-ui.input>
                         <x-ui.input type="date" name="project_limit" value="{{ $project->project_limit }}"
                             class="w-50 text-xl"></x-ui.input>
                     </div>
