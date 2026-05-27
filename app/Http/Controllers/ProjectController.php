@@ -42,7 +42,7 @@ class ProjectController extends Controller
             4 => '未完了すべて',
         ];
 
-        $request->session()->forget('backURL');
+        $request->session()->forget('backHome');
         // リターン
         return view('project', [
             'project' => $project,

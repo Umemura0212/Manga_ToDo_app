@@ -47,13 +47,13 @@ class MenuController extends Controller
         // タブ切替
         $tab = $request->string('tab')->toString() ?: 'active';
         //カレンダー情報を配列に結合
-        $ret = array_merge($this->calendar(), [
+        $return = array_merge($this->calendar(), [
             'actives' => $actives,
             'fins' => $fins,
             'tasks' => $tasks,
             'tab' => $tab,
         ]);
-        return view('menu', $ret);
+        return view('menu', $return);
     }
 
     // カレンダー情報作成メソッド
