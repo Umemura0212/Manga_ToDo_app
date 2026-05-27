@@ -1,6 +1,9 @@
 <x-layout title="キャラ詳細">
     <x-ui.panel>
-        <x-ui.h2 class="mb-2">キャラ詳細</x-ui.h2>
+        <x-ui.h2 class="mb-2">キャラ詳細@if ($character->is_archive)
+                ：<span class="text-2xl bg-stone-200 rounded-full px-3 py-1">アーカイブ中</span>
+            @endif
+        </x-ui.h2>
         <hr class="my-2">
         <form action="{{ route('characters.update', ['project' => $project, 'character' => $character]) }}" method="POST"
             enctype='multipart/form-data'>
