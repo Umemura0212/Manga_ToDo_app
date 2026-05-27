@@ -16,7 +16,7 @@ class ProjectTableSeeder extends Seeder
     {
         DB::table('projects')->insert([
             [
-                'name' => '削除用',
+                'name' => 'skeb原稿',
                 'plot_progress' => 100,
                 'name_progress' => 100,
                 'draft_progress' => 100,
