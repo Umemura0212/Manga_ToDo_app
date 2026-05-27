@@ -44,7 +44,8 @@
                 {{-- プロジェクトメモ --}}
                 <hr>
                 <h2 class="text-3xl my-2">メモ</h2>
-                <x-ui.textarea name="memo" holder="メモを記入" class="w-full h-30">{{ $project->memo }}</x-ui.textarea>
+                <x-ui.textarea name="memo" holder="メモを記入"
+                    class="w-full h-30 text-lg">{{ $project->memo }}</x-ui.textarea>
                 {{-- 更新 --}}
                 <br>
                 <div class="flex gap-5 justify-end">
