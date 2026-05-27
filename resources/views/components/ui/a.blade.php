@@ -1,7 +1,7 @@
 @props(['var' => 'link'])
 
 @php
-    $base = 'py-2 text-center rounded cursor-pointer';
+    $base = 'py-2 text-center rounded cursor-pointer text-lg';
 
     $styles = [
         'button' => 'border-2 bg-slate-100 text-slate-500 hover:bg-slate-400 hover:text-white px-4 font-medium',

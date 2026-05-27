@@ -32,7 +32,15 @@ class TaskTableSeeder extends Seeder
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
             [
-                'title' => '削除用',
+                'title' => '納品',
+                'project_id' => 1,
+                'task_limit' => '2026-07-20',
+                'status' => 0,
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
+            ],
+            [
+                'title' => '資料集め',
                 'project_id' => 1,
                 'task_limit' => '2026-04-20',
                 'status' => 3,

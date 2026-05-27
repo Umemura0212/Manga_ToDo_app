@@ -4,7 +4,7 @@
 ])
 
 @php
-    $base = 'px-4 py-2 rounded text-sm font-medium cursor-pointer';
+    $base = 'px-4 py-2 rounded text-sm font-medium cursor-pointer text-lg';
 
     $styles = [
         'primary' => 'border-2 bg-slate-100 text-slate-500 hover:bg-slate-400 hover:text-white',

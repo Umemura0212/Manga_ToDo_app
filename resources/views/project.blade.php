@@ -9,9 +9,9 @@
                 <div class="flex justify-between mb-2">
                     <div class="flex">
                         <x-ui.input type="text" name="name" holder="プロジェクト名" add="required"
-                            value="{{ $project->name }}" class="text-xl"></x-ui.input>
+                            value="{{ $project->name }}" len="20" class="text-2xl"></x-ui.input>
                         <x-ui.input type="date" name="project_limit" value="{{ $project->project_limit }}"
-                            class="w-50"></x-ui.input>
+                            class="w-50 text-xl"></x-ui.input>
                     </div>
                     <div class="flex">
                         <a href="{{ route('plots.index', $project) }}"><x-ui.a>プロット管理</x-ui.a></a>
@@ -26,10 +26,10 @@
                 <div class="my-5">
                     @foreach ($project->stageBreakdown() as $stage)
                         <div class="grid gap-2 grid-cols-[75px_150px_minmax(0,1fr)] items-center max-w-4/5">
-                            <div class="text-slate-700">{{ $stage['label'] }}</div>
+                            <div class="text-slate-700 text-xl">{{ $stage['label'] }}</div>
                             <div class="flex items-center">
                                 <x-ui.input type="number" name="{{ $stage['column'] }}"
-                                    value="{{ $stage['progress'] }}" class=""></x-ui.input>%
+                                    value="{{ $stage['progress'] }}" class="text-xl"></x-ui.input>%
                             </div>
                             <div>
                                 <div class="h-4 overflow-hidden rounded-full bg-slate-200">
@@ -44,7 +44,8 @@
                 {{-- プロジェクトメモ --}}
                 <hr>
                 <h2 class="text-3xl my-2">メモ</h2>
-                <x-ui.textarea name="memo" holder="メモを記入" class="w-full h-30">{{ $project->memo }}</x-ui.textarea>
+                <x-ui.textarea name="memo" holder="メモを記入"
+                    class="w-full h-30 text-lg">{{ $project->memo }}</x-ui.textarea>
                 {{-- 更新 --}}
                 <br>
                 <div class="flex gap-5 justify-end">
@@ -59,7 +60,7 @@
                 <x-ui.h2>関連タスク一覧</x-ui.h2>
                 <a href="{{ route('tasks.create', $project) }}"><x-ui.a>タスク追加</x-ui.a></a>
             </div>
-            <form action="{{ route('projects.show', $project) }}">
+            <form action="{{ route('projects.show', $project) }}" class="text-lg">
                 絞り込み
                 <select name="status" class="border-1">
                     @foreach ($options as $val => $str)
@@ -67,7 +68,7 @@
                             {{ $str }}</option>
                     @endforeach
                 </select>
-                <span class="m-2">
+                <span class="mx-2">
                     ソート順
                     <select name="sort" class="border-1">
                         <option value="asc">期限が近い順</option>
@@ -76,16 +77,17 @@
                 </span>
                 <x-ui.button type="submit">検索</x-ui.button>
             </form>
-            <hr class="my-2">
-            <div class="text-xl flex gap-15 ml-3">
+            <hr class="mb-2">
+            <div
+                class="text-xl grid gap-7 grid-cols-[80px_minmax(0,1fr)_120px] items-center max-w-full mx-4 font-medium">
                 <div>ステータス </div>
-                |<div>タスク名 </div>|
+                <div>タスク名 </div>
                 <div>期限</div>
             </div>
             @forelse ($tasks as $task)
                 <a href="{{ route('tasks.show', ['project' => $project, 'task' => $task]) }}">
                     <x-ui.card task="{{ $task->status }}"
-                        class="grid gap-7 grid-cols-[75px_minmax(0,1fr)_150px] items-center max-w-full">
+                        class="grid gap-7 grid-cols-[80px_minmax(0,1fr)_120px] items-center max-w-full">
                         @foreach ($options as $val => $str)
                             @if ($val == $task->status)
                                 {{ $str }}

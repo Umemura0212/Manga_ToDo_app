@@ -94,7 +94,7 @@ class CharacterController extends Controller
     public function archive(Request $request, Project $project, Character $character)
     {
         $archive = (bool)$request->input('is_archive');
-        var_dump($archive);
+        // var_dump($archive);
         $character->update(['is_archive' => $archive]);
         return redirect()->route('characters.index', $project);
     }

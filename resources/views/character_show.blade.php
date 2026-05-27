@@ -1,6 +1,9 @@
 <x-layout title="キャラ詳細">
     <x-ui.panel>
-        <x-ui.h2 class="mb-2">キャラ詳細</x-ui.h2>
+        <x-ui.h2 class="mb-2">キャラ詳細@if ($character->is_archive)
+                ：<span class="text-2xl bg-stone-200 rounded-full px-3 py-1">アーカイブ中</span>
+            @endif
+        </x-ui.h2>
         <hr class="my-2">
         <form action="{{ route('characters.update', ['project' => $project, 'character' => $character]) }}" method="POST"
             enctype='multipart/form-data'>
@@ -11,7 +14,7 @@
                     <div class="flex my-5">
                         <div class="text-xl self-center">キャラ名：</div>
                         <x-ui.input type="text" name="name" value="{{ $character->name }}" add="required"
-                            holder="キャラ名"></x-ui.input>
+                            holder="キャラ名" len="30" class="text-2xl"></x-ui.input>
                         <div class="text-xl self-center">性別：</div>
                         <select name="gender" class="border cursor-pointer border-gray-400 rounded">
                             <option value="男">男</option>
@@ -40,7 +43,8 @@
                     @else
                         画像は登録されていません。<br>
                     @endif
-                    <input type="file" name="image" class="file:border file:rounded file:bg-gray-100 file:px-2">
+                    <input type="file" name="image"
+                        class="file:border file:rounded file:bg-gray-100 file:px-2 file:cursor-pointer">
                 </div>
             </div>
             <hr class="my-3">

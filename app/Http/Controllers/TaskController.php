@@ -12,7 +12,15 @@ class TaskController extends Controller
     // タスク詳細
     public function show(Request $request, Project $project, Task $task)
     {
-        $back = url()->previous();
+        $prev = url()->previous();
+        // var_dump($back);
+        if (strpos($prev, 'http://localhost/?') !== false || $prev === "http://localhost/") {
+            $request->session()->put('backHome', $prev);
+        }
+        $back = $request->session()->get('backHome');
+        if ($back == null) {
+            $back = "http://localhost/projects/$project->id";
+        }
 
         $status = [
             0 => '未着手',
@@ -78,6 +86,11 @@ class TaskController extends Controller
     {
         // dump($character->name);
         $task->delete();
-        return redirect()->route('projects.show', $project)->with('success', 'タスクを削除しました。');
+        $isHome = $request->session()->get('backHome');
+        if ($isHome == null) {
+            return redirect()->route('projects.show', $project)->with('success', 'タスクを削除しました。');
+        } else {
+            return redirect($isHome)->with('success', 'タスクを削除しました。');
+        }
     }
 }
