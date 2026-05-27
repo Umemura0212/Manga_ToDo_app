@@ -16,10 +16,10 @@
                     <div class="flex">
                         <div class="text-xl self-center">総ページ数：</div>
                         <input type="number" name="page" min="1" step="1" value="{{ $project->page }}"
-                            class="border rounded h-fit p-2 border-gray-400">
+                            class="border rounded h-fit p-2 border-gray-400 mt-2">
                     </div>
                 </div>
-                <x-ui.button type="submit">保存</x-ui.button>
+                <div><x-ui.button type="submit" class="mt-1 mr-5 px-5 py-3">保存</x-ui.button></div>
             </div>
             {{-- プロットテーブル --}}
             <div class="flex justify-between">
@@ -73,16 +73,17 @@
     {{-- プロット追加 --}}
     <x-ui.panel class="mt-5">
         <h2 class="text-2xl mb-3">プロット追加</h2>
-        <form action="{{ route('plots.store', $project) }}" method="POST" class="flex gap-1">
-            <select name="status" class="border h-fit p-2 border-gray-400">
+        <form action="{{ route('plots.store', $project) }}" method="POST" class="flex">
+            <select name="status" class="border h-10 p-2 border-gray-400">
                 @foreach ($status as $num => $str)
                     <option value="{{ $num }}">{{ $str }}</option>
                 @endforeach
             </select>
             <input type="text" name="title" placeholder="プロットの概要を入力" required
-                class="border w-1/5 h-fit p-2 border-gray-600">
-            <x-ui.textarea name="datails" holder="プロットの詳細（任意）" class="w-1/3 h-fit p-2 border-gray-600"></x-ui.textarea>
-            <x-ui.button type="submit">プロット追加</x-ui.button>
+                class="border w-1/5 h-10 p-2 border-gray-600">
+            <x-ui.textarea name="datails" holder="プロットの詳細（任意）"
+                class="w-1/3 h-10 p-2 border-gray-600 mx-1"></x-ui.textarea>
+            <div><x-ui.button type="submit" class="py-2">プロット追加</x-ui.button></div>
         </form>
     </x-ui.panel>
     <div class="flex justify-center mt-3">
