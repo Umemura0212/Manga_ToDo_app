@@ -25,12 +25,12 @@
             <div class="flex justify-between">
                 {{-- 起承転結パネル --}}
                 @foreach ($status as $key => $val)
-                    <x-ui.panel plots="{{ $key }}" style="width: 19%">
-                        <h3 class="text-2xl">【{{ $val }}】</h3>
+                    <x-ui.panel plots="{{ $key }}" style="width: 19%" class="px-2">
+                        <h3 class="text-2xl ml-3">【{{ $val }}】</h3>
                         {{-- 各プロット --}}
                         @forelse ($plots as $plot)
                             @if ($plot->status == $key)
-                                <x-ui.card class="my-2 hover:bg-white">
+                                <x-ui.card class="my-2 hover:bg-white px-2 py-2 mx-0">
                                     <div class="flex max-w-fit">
                                         {{-- 起承転結ステータス --}}
                                         <select name="plot[{{ $plot->id }}][status]"
